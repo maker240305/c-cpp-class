@@ -1,0 +1,1590 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="C/C++ 프로그래밍 9–14주차와 명품 C++ 생성자까지. 주차별 개념, 코드 예제, 연습문제 35개.">
+<meta name="theme-color" content="#142138">
+<title>C/C++ 기말 복습 노트</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #17253a;
+  --muted: #475970;
+  --subtle: #526680;
+  --line: #d7e0e9;
+  --paper: #fff;
+  --canvas: #f4f7fb;
+  --navy: #142138;
+  --blue: #254fa2;
+  --bluewash: #eaf1ff;
+  --lime: #dcfa9d;
+  --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --sans: Inter, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; color: var(--ink); background: var(--canvas); font: 16px/1.65 var(--sans); word-break: keep-all; overflow-wrap: break-word; }
+button, textarea { font: inherit; }
+button { cursor: pointer; }
+a { color: var(--blue); text-underline-offset: .22em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid #4693e6; outline-offset: 4px; }
+h1, h2, h3, h4, p { margin: 0; }
+code, pre, .mono { font-family: var(--mono); }
+p code, li code, .choice code { font-size: .89em; padding: .06em .31em; border-radius: 4px; color: #214493; background: #edf3ff; overflow-wrap: anywhere; }
+pre { margin: 0; tab-size: 4; max-width: 100%; overflow: auto; white-space: pre; }
+pre:focus-visible { outline-offset: -4px; }
+.wrap { width: min(1160px, calc(100% - 64px)); margin-inline: auto; }
+.skip { position: absolute; left: 12px; top: 8px; padding: 9px 15px; background: white; transform: translateY(-160%); z-index: 5; }
+.skip:focus { transform: translateY(0); }
+.mast { background: var(--paper); border-bottom: 1px solid var(--line); }
+.mast .wrap, .site-footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.mast .wrap { min-height: 68px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 780; letter-spacing: -.035em; }
+.brand-mark { display: grid; place-items: center; background: #1e3457; border-radius: 9px; color: var(--lime); width: 36px; height: 36px; font: 700 15px var(--mono); }
+.mast a, .site-footer a { font-size: .875rem; font-weight: 680; text-decoration: none; }
+.mast a:hover, .site-footer a:hover { text-decoration: underline; }
+.hero {
+  color: #fff;
+  background: radial-gradient(ellipse at 94% 12%, #2e4774, transparent 57%), var(--navy);
+  overflow: hidden;
+}
+.hero .wrap { position: relative; display: grid; grid-template-columns: 1.23fr 1fr; min-height: 312px; gap: clamp(26px, 6vw, 88px); align-items: center; padding-block: 48px 53px; }
+.hero .wrap::before { content: ""; position: absolute; inset: 0 -10% 0 48%; pointer-events: none; opacity: .24; background-image: linear-gradient(#6b81a6 1px, transparent 1px), linear-gradient(90deg, #6b81a6 1px, transparent 1px); background-size: 32px 32px; mask-image: radial-gradient(ellipse, #000, transparent 75%); }
+.hero-content, .terminal { position: relative; min-width: 0; }
+.hero-range { color: var(--lime); font-size: .82rem; font-weight: 750; letter-spacing: .08em; margin-bottom: 15px; }
+.hero h1 { font-size: clamp(2.45rem, 4.65vw, 4.35rem); line-height: 1.09; letter-spacing: -.062em; font-weight: 825; }
+.hero p { margin-top: 20px; color: #d5e1f1; font-size: clamp(.91rem, 1.42vw, 1.06rem); }
+.terminal { border: 1px solid #60759a; border-radius: 16px; overflow: hidden; background: #101b2f; box-shadow: 0 14px 36px #09122450; }
+.terminal-title { padding: 12px 16px; background: #233657; border-bottom: 1px solid #445b84; font: 600 .8rem/1.4 var(--mono); color: #e1ebff; display: flex; justify-content: space-between; gap: 12px; }
+.terminal-title a { color: #e5efc5; }
+.terminal pre { color: #e5ecf9; font-size: clamp(.75rem, 1.25vw, .94rem); line-height: 1.8; padding: 18px 20px 21px; }
+.terminal .keyword { color: #a9c3ff; }
+.terminal .value { color: var(--lime); }
+.workspace { padding-block: 28px 76px; }
+.tabbar { display: flex; gap: 8px; padding: 5px; width: fit-content; max-width: 100%; border: 1px solid var(--line); border-radius: 13px; background: #eaf0f7; margin-bottom: 30px; }
+.tab { background: transparent; color: var(--muted); font-weight: 750; border: 1px solid transparent; border-radius: 9px; padding: 9px 23px; white-space: nowrap; }
+.tab[aria-selected="true"] { background: var(--paper); color: #183e87; border-color: #d0ddeb; box-shadow: 0 1px 3px #223e6213; }
+.tab:hover:not([aria-selected="true"]) { background: #e1eaf7; }
+.workgrid { display: grid; grid-template-columns: 223px minmax(0, 1fr); gap: 36px; align-items: start; }
+.sidebar { position: sticky; top: 18px; min-width: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 16px 11px 11px; }
+.sidebar h2 { font-size: .86rem; font-weight: 780; margin: 0 10px 10px; }
+.unit-list, .source-list { list-style: none; padding: 0; margin: 0; }
+.unit-list { display: grid; gap: 3px; }
+.unit-list li:has(> a[hidden]) { display: none; }
+.unit-link { display: flex; align-items: baseline; gap: 8px; width: 100%; padding: 9px; color: var(--muted); font-size: .835rem; font-weight: 665; text-decoration: none; border: 1px solid transparent; border-radius: 8px; }
+.unit-link span:first-child { min-width: 42px; color: #315486; font-size: .76rem; font-weight: 775; }
+.unit-link:hover { background: #f1f5fb; }
+.unit-link[aria-current="true"] { background: var(--bluewash); border-color: #cfddf8; color: #133c89; }
+.unit-link[aria-current="true"] span:first-child { color: #254fa2; }
+.side-all { margin-bottom: 5px; }
+.panel { min-width: 0; }
+.unit-heading { margin-bottom: 21px; }
+.unit-label { display: inline-block; font-size: .79rem; color: #234c96; font-weight: 775; margin-bottom: 5px; }
+.unit-heading h2 { font-size: clamp(1.72rem, 3.4vw, 2.62rem); line-height: 1.22; letter-spacing: -.057em; }
+.unit-heading p { color: var(--muted); margin-top: 11px; max-width: 66ch; }
+.topic-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.topic, .question, .sources, .progress-box, .example { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; }
+.topic { padding: 19px 20px 18px; }
+.topic h3 { font-size: 1.05rem; line-height: 1.42; letter-spacing: -.035em; }
+.topic ul { padding-left: 17px; color: #374b64; font-size: .915rem; margin: 11px 0 0; }
+.topic li + li { margin-top: 8px; }
+.topic li::marker, .source-list li::marker { color: #526fa7; }
+.example { margin-top: 18px; overflow: hidden; }
+.example-caption { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; justify-content: space-between; padding: 13px 17px; }
+.example-caption h3 { font-size: .965rem; letter-spacing: -.02em; }
+.lang-label { font: 650 .76rem/1.4 var(--mono); color: #4a607d; }
+.codeblock { color: #f1f5fc; background: #192841; font-size: .88rem; line-height: 1.72; padding: 17px 19px; }
+.note { margin-top: 14px; padding: 12px 15px; border: 1px solid #d2def7; border-left: 4px solid #547bbd; border-radius: 8px; background: var(--bluewash); color: #294362; font-size: .89rem; }
+.example .note { margin: 0; border-radius: 0; border-width: 0; }
+.sources { padding: 16px 18px; margin-top: 18px; }
+.sources h3 { font-size: .89rem; line-height: 1.5; }
+.source-list { display: flex; flex-wrap: wrap; gap: 5px 19px; padding-top: 7px; color: var(--muted); font-size: .82rem; }
+.source-note { color: var(--muted); font-size: .81rem; margin-top: 8px; }
+.actions { margin-top: 17px; display: flex; justify-content: flex-end; }
+.cta, .verify {
+  border: 1px solid #264b91; background: #254fa2; color: #fff; padding: 9px 15px;
+  border-radius: 8px; text-decoration: none; font-size: .88rem; font-weight: 730;
+}
+.cta:hover, .verify:hover { background: #1c3f85; }
+.progress-box { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; color: var(--muted); padding: 12px 16px; font-size: .88rem; margin-bottom: 23px; }
+.progress-box strong { color: var(--ink); }
+progress { accent-color: #2c58a9; width: min(160px, 100%); height: 12px; }
+.progress-help { color: var(--subtle); }
+.quiz-group + .quiz-group { margin-top: 35px; }
+.quiz-group h3 { margin-bottom: 12px; font-size: 1.12rem; letter-spacing: -.027em; }
+.question { margin-bottom: 13px; padding: 19px 21px; }
+.question-header { display: flex; align-items: baseline; gap: 9px 11px; flex-wrap: wrap; }
+.question-number { color: #264ca0; font: 750 .84rem/1.2 var(--mono); }
+.question h4 { font-size: 1.04rem; letter-spacing: -.025em; }
+.question-kind { font-size: .74rem; color: var(--muted); font-weight: 700; margin-left: auto; }
+.question-prompt { margin: 9px 0 12px; font-size: .95rem; color: #3b4e68; }
+.question .codeblock { border-radius: 8px; margin-block: 12px; }
+.choices { display: grid; gap: 6px; min-width: 0; padding: 0; margin: 0 0 12px; border: 0; }
+.choice { display: flex; align-items: baseline; gap: 9px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 7px; cursor: pointer; font-size: .9rem; }
+.choice:hover { background: #f3f7ff; }
+.choice:has(input:checked) { background: var(--bluewash); border-color: #a3b9e8; }
+.choice input { flex: 0 0 auto; margin: 0; accent-color: #254fa2; }
+.choice span { min-width: 0; overflow-wrap: anywhere; }
+.result { display: inline-block; margin-left: 9px; font-size: .87rem; font-weight: 740; }
+.result[data-result="correct"] { color: #196047; }
+.result[data-result="wrong"] { color: #9d2a2a; }
+.answer-label { display: block; font-size: .84rem; font-weight: 720; margin-block: 9px 5px; }
+textarea { width: 100%; min-height: 95px; resize: vertical; border: 1px solid #afc0d5; background: #fbfdff; color: var(--ink); border-radius: 8px; padding: 9px 12px; font: .88rem/1.6 var(--mono); }
+details { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 10px; }
+summary { cursor: pointer; width: fit-content; font-weight: 740; font-size: .87rem; color: var(--blue); }
+.solution-body { margin-top: 8px; color: #3b4e68; font-size: .9rem; }
+.site-footer { background: #e9eff6; color: var(--muted); border-top: 1px solid var(--line); padding: 21px 0; }
+.site-footer p { font-size: .85rem; }
+.site-footer .wrap { flex-wrap: wrap; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+noscript p { margin-bottom: 14px; font-size: .91rem; }
+@media (max-width: 940px) {
+  .workgrid { grid-template-columns: 193px minmax(0, 1fr); gap: 23px; }
+  .topic-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  .wrap { width: calc(100% - 34px); }
+  .hero .wrap { grid-template-columns: 1fr; padding-block: 31px 34px; gap: 23px; }
+  .hero h1 { font-size: clamp(2.35rem, 8.5vw, 3.65rem); }
+  .hero p { margin-top: 15px; }
+  .terminal pre { font-size: .82rem; padding: 13px 15px; }
+  .workspace { padding-top: 19px; }
+  .tabbar { margin-bottom: 16px; }
+  .workgrid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .sidebar { position: static; padding: 10px 10px 9px; }
+  .sidebar h2 { margin: 0 7px 5px; }
+  .unit-list { display: flex; flex-wrap: wrap; gap: 3px; }
+  .unit-link { min-height: 40px; align-items: center; padding: 5px 5px; }
+  .unit-link span:first-child { min-width: auto; white-space: nowrap; }
+  .unit-link span:nth-child(2) { display: none; }
+  .side-all { margin-bottom: 0; }
+  .question { padding: 15px; }
+}
+@media (max-width: 355px) {
+  .wrap { width: calc(100% - 24px); }
+  .mast a { font-size: .76rem; }
+  .tab { padding-inline: 14px; }
+}
+@media print {
+  .mast, .hero, .tabbar, .sidebar, .site-footer, .actions, .verify, .skip { display: none !important; }
+  .wrap { width: 100%; }
+  .workgrid { display: block; }
+  .workspace { padding: 0; }
+  .topic, .question { break-inside: avoid; }
+  .codeblock { background: #f2f4f7; color: #13203a; white-space: pre-wrap; overflow-wrap: anywhere; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#workspace">학습 내용으로 건너뛰기</a>
+<header class="mast">
+  <div class="wrap">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">&gt;_</span><span>C/C++ 프로그래밍</span></div>
+    <a href="https://maker240305.github.io/c-cpp-class/">기존 모의고사 <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<section class="hero" aria-labelledby="page-title">
+  <div class="wrap">
+    <div class="hero-content">
+      <div class="hero-range">9–14주차 · 명품 C++ 생성자까지</div>
+      <h1 id="page-title">C/C++<br>기말 복습 노트</h1>
+      <p>강의와 실습을 주차별로 정리하고, 새로 만든 35문제로 확인하세요.</p>
+    </div>
+    <div class="terminal">
+      <div class="terminal-title"><span>circle.cpp</span><a href="#concepts/cpp">생성자 보기 ↗</a></div>
+      <pre tabindex="0" aria-label="Circle 위임 생성자 예시"><code><span class="keyword">class</span> Circle {
+    <span class="keyword">int</span> radius;
+<span class="keyword">public</span>:
+    Circle() : Circle(<span class="value">1</span>) {}
+    Circle(<span class="keyword">int</span> r) : radius(r) {}
+};</code></pre>
+    </div>
+  </div>
+</section>
+<main class="workspace wrap" id="workspace" tabindex="-1">
+  <div class="tabbar" role="tablist" aria-label="복습 모드">
+    <button type="button" class="tab" id="tab-concepts" role="tab" aria-controls="panel-concepts" aria-selected="true" data-tab="concepts">개념 정리</button>
+    <button type="button" class="tab" id="tab-practice" role="tab" aria-controls="panel-practice" aria-selected="false" tabindex="-1" data-tab="practice">문제 풀기 <span class="mono">35</span></button>
+  </div>
+  <noscript><p>주차 이동과 문제 풀이 기능에는 JavaScript가 필요합니다. 개념과 문제, 해설은 아래에서 읽을 수 있습니다.</p><style>.tabbar,.sidebar,.progress-box,.verify,.actions{display:none!important}.workgrid{display:block}.unit{margin-bottom:32px}#panel-practice[hidden]{display:block!important}</style></noscript>
+  <div class="workgrid">
+    <nav class="sidebar" aria-label="학습 단원">
+      <h2>학습 단원</h2>
+      <ul class="unit-list">
+        <li><a class="unit-link side-all" href="#practice/all" data-unit="all" hidden><span>전체</span><span>35문제</span></a></li>
+<li><a class="unit-link" href="#concepts/9" data-unit="9"><span>9주차</span><span>조건문·반복문</span></a></li>
+<li><a class="unit-link" href="#concepts/10" data-unit="10"><span>10주차</span><span>배열·문자열</span></a></li>
+<li><a class="unit-link" href="#concepts/11" data-unit="11"><span>11주차</span><span>구조체·공용체</span></a></li>
+<li><a class="unit-link" href="#concepts/12" data-unit="12"><span>12주차</span><span>파일·전처리</span></a></li>
+<li><a class="unit-link" href="#concepts/13" data-unit="13"><span>13주차</span><span>포인터·문자열 응용</span></a></li>
+<li><a class="unit-link" href="#concepts/14" data-unit="14"><span>14주차</span><span>파이프·분류</span></a></li>
+<li><a class="unit-link" href="#concepts/cpp" data-unit="cpp"><span>C++</span><span>클래스·생성자</span></a></li>
+      </ul>
+    </nav>
+    <div class="panel">
+      <section aria-labelledby="tab-concepts" id="panel-concepts" role="tabpanel" tabindex="0">
+<article class="unit" data-concept="9" aria-labelledby="heading-9">
+  <header class="unit-heading">
+    <span class="unit-label">9주차</span>
+    <h2 id="heading-9">조건문과 반복문</h2>
+    <p>분기 순서와 반복 종료 조건을 따라가며, 누적 계산과 중첩 반복문을 손으로 추적합니다.</p>
+  </header>
+  <div class="topic-grid">
+    <article class="topic">
+    <h3>조건에 따라 분기하기</h3>
+    <ul><li><code>if / else if / else</code>는 위에서 조건을 검사해 처음 참인 분기 하나를 실행합니다. 경곗값의 포함 여부를 살피고, 점수 구간처럼 겹치는 조건은 높은 기준부터 비교합니다.</li><li><code>&amp;&amp;</code>와 <code>||</code>는 단락 평가를 합니다. 왼쪽만으로 결과가 정해지면 오른쪽은 평가하지 않습니다. 정수 범위는 <code>lo &lt;= n &amp;&amp; n &lt;= hi</code>처럼 검사합니다.</li><li><code>switch</code>는 정수 계열 식을 상수 <code>case</code>들과 비교합니다. <code>break</code>가 생략되면 아래 레이블의 문장까지 이어서 실행합니다. 일치하는 값이 없으면 <code>default</code>로 들어갑니다.</li></ul>
+  </article>
+<article class="topic">
+    <h3>반복, 누적, 종료</h3>
+    <ul><li><code>while</code>은 먼저 조건을 검사하고, <code>do … while</code>은 본문을 한 번 실행한 뒤 검사합니다. <code>for</code>는 초기화 → 조건 검사 → 본문 → 갱신 순서입니다.</li><li><code>break</code>는 가장 가까운 반복문이나 <code>switch</code>를 종료합니다. <code>continue</code>는 다음 반복으로 진행하며, <code>for</code>에서는 갱신식을 먼저 실행합니다.</li><li>종료값(센티널)은 개수·합계에 넣기 전에 검사합니다. 평균은 <code>count &gt; 0</code>일 때 <code>(double)sum / count</code>로 구합니다. 최솟값·최댓값은 첫 유효 입력으로 초기화할 수 있습니다.</li></ul>
+  </article>
+<article class="topic">
+    <h3>중첩 반복문과 출력 패턴</h3>
+    <ul><li>바깥 반복이 행을, 안쪽 반복이 각 행의 공백과 기호 개수를 정합니다. 행이 끝날 때 한 번만 줄을 바꾸면 표나 피라미드를 만들 수 있습니다.</li><li>높이 <code>n</code>인 피라미드에서 행을 1부터 세면 앞 공백은 <code>n - row</code>, 별은 <code>2 * row - 1</code>개입니다.</li></ul>
+  </article>
+  </div>
+  <section class="example" aria-label="코드 예제">
+    <div class="example-caption"><h3>별 피라미드에서 행과 열 분리하기</h3><span class="lang-label">C</span></div>
+    <pre class="codeblock" tabindex="0"><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int height = 3;
+    for (int row = 1; row &lt;= height; ++row) {
+        for (int space = 0; space &lt; height - row; ++space)
+            putchar(&#x27; &#x27;);
+        for (int star = 0; star &lt; 2 * row - 1; ++star)
+            putchar(&#x27;*&#x27;);
+        putchar(&#x27;\n&#x27;);
+    }
+    return 0;
+}</code></pre>
+
+  </section>
+  <p class="note"><strong>복습 포인트</strong>　<code>break</code>가 어느 반복문을 끝내는지, 마지막 유효 입력까지 처리하는지 확인하세요.</p>
+  <section class="sources" aria-label="참고 자료">
+    <h3>참고 자료</h3>
+    <ul class="source-list"><li><a href="https://github.com/maker240305/c-cpp-class/tree/main/9%EC%A3%BC%EC%B0%A8">GitHub 9주차 · 정올 ch04–ch07</a></li></ul>
+
+  </section>
+  <div class="actions"><a class="cta" href="#practice/9">이 단원 문제 풀기 →</a></div>
+</article>
+<article class="unit" data-concept="10" aria-labelledby="heading-10">
+  <header class="unit-heading">
+    <span class="unit-label">10주차</span>
+    <h2 id="heading-10">배열과 문자열</h2>
+    <p>배열의 인덱스에서 출발해 이진 탐색을 익히고, 널 문자가 문자열의 길이와 출력에 미치는 영향을 살펴봅니다.</p>
+  </header>
+  <div class="topic-grid">
+    <article class="topic">
+    <h3>배열 순회와 탐색</h3>
+    <ul><li><code>int a[5] = {3, 8};</code>의 나머지 세 원소는 0입니다. 유효 인덱스는 0부터 4까지입니다. 실제 배열이 보이는 곳에서는 <code>sizeof a / sizeof a[0]</code>로 원소 수를 구합니다.</li><li>빈도 배열은 값의 범위를 검사한 뒤 인덱스로 매핑합니다. 2차원 배열 <code>a[행][열]</code>은 두 인덱스의 범위를 각각 지킵니다. 행별 합계는 각 행에서 0으로 초기화합니다.</li><li>선형 탐색은 앞에서부터 확인합니다. 이진 탐색은 정렬된 배열에서 <code>left &lt;= right</code> 동안 가운데를 보고 <code>left = mid + 1</code> 또는 <code>right = mid - 1</code>로 범위를 줄입니다. <code>mid = left + (right - left) / 2</code>를 사용합니다.</li><li>버블 정렬은 이웃한 원소를 비교하고, 삽입 정렬은 이미 정렬된 구간에서 새 원소가 들어갈 자리를 찾습니다.</li></ul>
+  </article>
+<article class="topic">
+    <h3>문자, 문자열, 저장 공간</h3>
+    <ul><li><code>&#x27;A&#x27;</code>는 문자 상수이고 <code>&quot;A&quot;</code>는 끝에 <code>&#x27;\0&#x27;</code>이 있는 문자열 리터럴입니다. <code>char s[8] = &quot;A&quot;;</code>의 용량은 8바이트, <code>strlen(s)</code>는 널 앞 문자 수인 1입니다.</li><li><code>char s[] = &quot;tea&quot;;</code>로 만든 배열의 원소는 수정할 수 있습니다. <code>const char *p = &quot;tea&quot;;</code>는 다른 문자열의 주소로 바꿀 수 있으며 리터럴의 문자는 수정할 수 없습니다.</li><li>같은 길이의 버퍼를 여러 개 둘 때는 <code>char names[3][16]</code>, 리터럴 주소만 모을 때는 <code>const char *names[]</code>를 사용할 수 있습니다.</li></ul>
+  </article>
+<article class="topic">
+    <h3>문자와 문자열 입출력</h3>
+    <ul><li><code>getchar()</code> 결과는 <code>int</code>로 받아 <code>EOF</code>를 구분합니다. <code>putchar(c)</code>는 문자 하나를 출력합니다. <code>&lt;ctype.h&gt;</code>의 <code>isalpha</code>, <code>isdigit</code>, <code>toupper</code> 등에는 <code>EOF</code>나 <code>unsigned char</code> 범위의 값을 넘깁니다. PDF의 <code>_getch</code>와 <code>_putch</code>는 환경별 확장입니다.</li><li><code>scanf(&quot;%7s&quot;, s)</code>는 공백 전까지 최대 7자를 읽습니다. <code>fgets(s, sizeof s, stdin)</code>은 공백을 포함해 최대 용량−1자를 읽고, 공간이 있으면 개행도 담습니다. <code>puts</code>는 개행을 붙이고 <code>fputs</code>는 그대로 씁니다. <code>gets</code>는 C11에서 제거되었습니다.</li></ul>
+  </article>
+<article class="topic">
+    <h3>&lt;string.h&gt; 함수 고르기</h3>
+    <ul><li><code>strlen</code>은 길이, <code>strcpy</code>·<code>strncpy</code>는 복사, <code>strcat</code>·<code>strncat</code>은 뒤에 붙이기입니다. 대상에 종료 문자까지 들어갈 공간을 확보하세요. <code>strncpy</code>는 원본 길이가 지정 길이 이상이면 널을 채우지 않습니다.</li><li><code>strcmp</code>·<code>strncmp</code>는 같으면 0을 반환하고, 순서가 다르면 음수 또는 양수를 반환합니다. <code>strchr</code>은 문자, <code>strstr</code>은 부분 문자열을 찾고 없으면 <code>NULL</code>을 반환합니다. <code>strtok</code>은 수정 가능한 배열의 구분자를 널로 바꾸며, 후속 호출의 첫 인수는 <code>NULL</code>입니다.</li></ul>
+  </article>
+  </div>
+  <section class="example" aria-label="코드 예제">
+    <div class="example-caption"><h3>정렬된 배열에서 이진 탐색하기</h3><span class="lang-label">C</span></div>
+    <pre class="codeblock" tabindex="0"><code>#include &lt;stdio.h&gt;
+
+int find(const int a[], int size, int target) {
+    int left = 0, right = size - 1;
+    while (left &lt;= right) {
+        int mid = left + (right - left) / 2;
+        if (a[mid] == target) return mid;
+        if (a[mid] &lt; target) left = mid + 1;
+        else right = mid - 1;
+    }
+    return -1;
+}
+
+int main(void) {
+    const int values[] = {2, 6, 9, 12};
+    printf(&quot;%d\n&quot;, find(values, 4, 9));
+    return 0;
+}</code></pre>
+
+  </section>
+  <p class="note"><strong>복습 포인트</strong>　배열의 용량·문자열의 길이·입력 폭은 따로 계산하세요. 이 예제의 이진 탐색은 오름차순 배열에서 동작합니다.</p>
+  <section class="sources" aria-label="참고 자료">
+    <h3>참고 자료</h3>
+    <ul class="source-list"><li>10주차 강의 PDF · 2–46쪽</li><li><a href="https://github.com/maker240305/c-cpp-class/tree/main/10%EC%A3%BC%EC%B0%A8">GitHub 10주차 · 정올 ch08–ch09, 이진 탐색, 문자 예제</a></li></ul>
+
+  </section>
+  <div class="actions"><a class="cta" href="#practice/10">이 단원 문제 풀기 →</a></div>
+</article>
+<article class="unit" data-concept="11" aria-labelledby="heading-11">
+  <header class="unit-heading">
+    <span class="unit-label">11주차</span>
+    <h2 id="heading-11">구조체와 자료형</h2>
+    <p>관련 데이터를 한 레코드로 묶고, 구조체 복사와 포인터 전달의 효과를 구분합니다.</p>
+  </header>
+  <div class="topic-grid">
+    <article class="topic">
+    <h3>구조체 선언, 초기화, 배열</h3>
+    <ul><li><code>struct Student { char name[20]; int score; };</code>는 자료형의 모양을 정의합니다. <code>struct Student a = {&quot;Min&quot;, 83};</code>로 변수를 초기화하고 <code>a.score</code>로 접근합니다. <code>typedef</code>로 자료형의 별칭을 만들 수 있습니다.</li><li>같은 타입의 구조체 전체는 대입할 수 있고 배열 멤버도 함께 복사됩니다. 개별 배열 멤버를 수정하려면 길이를 확인한 뒤 문자열 복사 등의 방법을 사용합니다.</li><li>구조체 안에 다른 구조체를 멤버로 두면 <code>student.contact.phone</code>처럼 접근합니다. <code>students[i].score</code>는 구조체 여러 개를 배열로 관리하는 방식입니다.</li></ul>
+  </article>
+<article class="topic">
+    <h3>함수 전달과 구조체 포인터</h3>
+    <ul><li><code>void update(struct Student s)</code>는 복사본을 받습니다. 원본을 바꾸려면 <code>void update(struct Student *s)</code>에 <code>&amp;student</code>를 전달합니다. 읽기만 하는 함수는 <code>const struct Student *s</code>를 사용합니다.</li><li><code>p-&gt;score</code>는 <code>(*p).score</code>와 같습니다. 함수에서 구조체 새 값을 반환할 수도 있습니다. 포인터 멤버는 주소가 복사되므로 두 구조체가 같은 데이터를 가리킬 수 있습니다.</li></ul>
+  </article>
+<article class="topic">
+    <h3>공용체와 열거형</h3>
+    <ul><li><code>union</code>의 멤버들은 한 저장 공간을 공유합니다. 한 멤버로 새 값을 쓰면 앞선 멤버의 값이 보존된다고 가정할 수 없습니다. <code>sizeof</code>에는 정렬을 위한 여유 공간이 포함될 수 있습니다.</li><li><code>enum</code>의 첫 값은 기본적으로 0이고, 생략된 다음 값은 바로 앞 값 + 1입니다. <code>enum</code> 태그와 <code>union</code>을 구조체에 묶어 어느 멤버를 읽을지 구분할 수 있습니다.</li></ul>
+  </article>
+  </div>
+  <section class="example" aria-label="코드 예제">
+    <div class="example-caption"><h3>구조체 배열의 원본에 보너스 반영하기</h3><span class="lang-label">C</span></div>
+    <pre class="codeblock" tabindex="0"><code>#include &lt;stdio.h&gt;
+
+struct Entry {
+    char name[16];
+    int score;
+};
+
+void add_bonus(struct Entry *entry, int bonus) {
+    entry-&gt;score += bonus;
+}
+
+int main(void) {
+    struct Entry results[] = {{&quot;Ara&quot;, 72}, {&quot;Jin&quot;, 84}};
+    add_bonus(&amp;results[0], 5);
+    printf(&quot;%s %d\n&quot;, results[0].name, results[0].score);
+    return 0;
+}</code></pre>
+
+  </section>
+  <p class="note"><strong>복습 포인트</strong>　값 전달인지 주소 전달인지 먼저 구분하세요. 구조체 변수에는 점, 구조체 포인터에는 화살표를 씁니다.</p>
+  <section class="sources" aria-label="참고 자료">
+    <h3>참고 자료</h3>
+    <ul class="source-list"><li>10주차 강의 PDF · 구조체 단원 47–109쪽</li><li><a href="https://github.com/maker240305/c-cpp-class/tree/main/11%EC%A3%BC%EC%B0%A8">GitHub 11주차 · 과제 5문제</a></li><li><a href="https://github.com/maker240305/c-cpp-class/tree/main/12%EC%A3%BC%EC%B0%A8/jungol12">GitHub 12주차 · 정올 구조체 실습</a></li></ul>
+    <p class="source-note">별도 11주차 PDF가 확인되지 않아 10주차 PDF의 구조체 단원과 GitHub 11주차 과제를 사용했습니다.</p>
+  </section>
+  <div class="actions"><a class="cta" href="#practice/11">이 단원 문제 풀기 →</a></div>
+</article>
+<article class="unit" data-concept="12" aria-labelledby="heading-12">
+  <header class="unit-heading">
+    <span class="unit-label">12주차</span>
+    <h2 id="heading-12">파일 입출력과 전처리</h2>
+    <p>입출력 함수의 반환값으로 반복을 제어하고, 전처리와 분할 컴파일의 역할을 정리합니다.</p>
+  </header>
+  <div class="topic-grid">
+    <article class="topic">
+    <h3>열기, 읽고 쓰기, 닫기</h3>
+    <ul><li><code>FILE *</code>로 스트림을 관리합니다. <code>fopen</code>이 <code>NULL</code>이면 오류를 처리합니다. <code>r</code>은 기존 파일 읽기, <code>w</code>는 새로 쓰거나 기존 내용을 지우고 쓰기, <code>a</code>는 끝에 추가입니다. <code>+</code>는 읽기·쓰기, <code>b</code>는 이진 모드를 뜻합니다.</li><li>문자 단위는 <code>fgetc</code>/<code>fputc</code>, 줄 단위는 <code>fgets</code>/<code>fputs</code>, 서식 단위는 <code>fscanf</code>/<code>fprintf</code>를 사용합니다. 두 필드 레코드는 <code>fscanf(...) == 2</code>로 두 대입의 성공을 확인합니다.</li><li><code>while (!feof(fp))</code>는 읽기 결과를 확인하기 전 본문으로 들어가 마지막 레코드를 중복 처리할 수 있습니다. 입력 함수의 반환값을 사용하고, 필요하면 <code>ferror</code>로 오류를 확인합니다. 열린 파일은 모두 <code>fclose</code>합니다.</li></ul>
+  </article>
+<article class="topic">
+    <h3>이진 파일과 실습 패턴</h3>
+    <ul><li><code>fread</code>/<code>fwrite</code>의 인수는 버퍼, 원소 크기, 원소 수, 스트림 순서이고 반환값은 처리한 원소 수입니다. <code>sizeof</code>와 반환값으로 부분 입출력을 확인합니다.</li><li>구조체를 바이트 그대로 쓰면 패딩·바이트 순서·자료형 크기에 의존합니다. 다른 환경과 교환할 데이터를 저장할 때는 형식을 별도로 정합니다.</li><li>성적 실습은 파일에 레코드를 저장한 뒤 다시 읽고, 기준 점수에 따라 출력 스트림을 선택합니다. 줄 읽기는 메모장, 같은 문자의 연속 구간을 묶는 방식은 강의의 압축 실습과 연결됩니다.</li></ul>
+  </article>
+<article class="topic">
+    <h3>전처리기와 분할 컴파일</h3>
+    <ul><li><code>#include</code>는 헤더를 포함하고 <code>#define</code>은 토큰을 치환합니다. <code>#define SQUARE(x) ((x) * (x))</code>처럼 괄호를 붙여도 <code>SQUARE(i++)</code>는 인수를 여러 번 평가하므로 사용하면 안 됩니다.</li><li><code>#if</code>/<code>#elif</code>/<code>#else</code>/<code>#endif</code>는 조건식, <code>#ifdef</code>/<code>#ifndef</code>는 매크로 정의 유무를 검사합니다. <code>#undef</code>는 정의 제거, <code>#error</code>는 진단, <code>#line</code>은 논리적 위치 조정입니다. <code>__FILE__</code>, <code>__LINE__</code>, <code>__DATE__</code>, <code>__TIME__</code>은 내장 매크로입니다.</li><li>함수 선언과 공유 타입은 헤더에, 외부 함수 정의는 한 소스 파일에 둡니다. <code>#ifndef</code> 가드로 중복 포함을 막습니다. <code>cc -c main.c math_util.c</code>로 목적 파일을 만들고 <code>cc main.o math_util.o -o app</code>으로 링크합니다.</li></ul>
+  </article>
+  </div>
+  <section class="example" aria-label="코드 예제">
+    <div class="example-caption"><h3>입력에 성공한 성적 레코드만 출력하기</h3><span class="lang-label">C</span></div>
+    <pre class="codeblock" tabindex="0"><code>#include &lt;stdio.h&gt;
+
+#define PASS_MARK 70
+
+int main(void) {
+    FILE *scores = fopen(&quot;scores.txt&quot;, &quot;r&quot;);
+    if (scores == NULL) {
+        perror(&quot;scores.txt&quot;);
+        return 1;
+    }
+
+    char name[24];
+    int score;
+    while (fscanf(scores, &quot;%23s %d&quot;, name, &amp;score) == 2)
+        printf(&quot;%s %s\n&quot;, name, score &gt;= PASS_MARK ? &quot;pass&quot; : &quot;retry&quot;);
+
+    fclose(scores);
+    return 0;
+}</code></pre>
+
+  </section>
+  <p class="note"><strong>복습 포인트</strong>　모드 <code>w</code>는 기존 파일을 비웁니다. 읽기 루프는 입력 함수의 결과로 제어하세요.</p>
+  <section class="sources" aria-label="참고 자료">
+    <h3>참고 자료</h3>
+    <ul class="source-list"><li>12주차 강의 PDF · 파일 2–47쪽, 전처리 48–87쪽</li><li><a href="https://github.com/maker240305/c-cpp-class/tree/main/12%EC%A3%BC%EC%B0%A8">GitHub 12주차 · ex14와 stscore.c</a></li></ul>
+
+  </section>
+  <div class="actions"><a class="cta" href="#practice/12">이 단원 문제 풀기 →</a></div>
+</article>
+<article class="unit" data-concept="13" aria-labelledby="heading-13">
+  <header class="unit-heading">
+    <span class="unit-label">13주차</span>
+    <h2 id="heading-13">포인터와 문자열 응용</h2>
+    <p>포인터가 이동하는 단위를 추적하고, 문자열 검색·역순 출력과 CSV에서 JSON으로의 변환에 적용합니다.</p>
+  </header>
+  <div class="topic-grid">
+    <article class="topic">
+    <h3>배열 이름, 포인터 변수, 함수 매개변수</h3>
+    <ul><li><code>int a[4]</code>와 <code>int *p = a</code>에서 <code>a</code>는 배열이고 <code>p</code>는 주소를 담는 변수입니다. 대부분의 식에서 <code>a</code>는 첫 원소를 가리키는 포인터로 변환됩니다. <code>&amp;a</code>의 타입은 <code>int (*)[4]</code>, <code>&amp;p</code>는 <code>int **</code>입니다.</li><li><code>a + 1</code>은 다음 <code>int</code> 원소, <code>&amp;a + 1</code>은 배열 전체 바로 뒤를 가리킵니다. <code>a[i]</code>는 <code>*(a + i)</code>와 같습니다. <code>sizeof a</code>는 배열 전체, <code>sizeof p</code>는 포인터 크기를 반환합니다.</li><li>함수 매개변수 <code>int a[]</code>는 <code>int *a</code>로 조정됩니다. 이 포인터를 증가시켜도 호출자의 포인터 변수는 그대로이며, 포인터로 원소를 수정하면 원본 배열이 바뀝니다.</li></ul>
+  </article>
+<article class="topic">
+    <h3>입력, 부분 문자열 검색, 역순 출력</h3>
+    <ul><li>폭 없는 <code>%s</code>는 버퍼를 넘칠 수 있습니다. <code>char word[12]</code>에는 <code>%11s</code>를 사용합니다. <code>%s</code>는 개행을 담지 않으므로 마지막 글자를 무조건 지우면 안 됩니다.</li><li><code>fgets</code>로 줄을 읽는 데 성공했다면 <code>line[strcspn(line, &quot;\r\n&quot;)] = &#x27;\0&#x27;;</code>로 개행을 제거할 수 있습니다. <code>strstr(title, query)</code>의 반환값이 <code>NULL</code>인지 검사하면 검색 일치 여부를 알 수 있습니다.</li><li>빈 문자열도 처리하려면 포인터를 널 문자 위치에서 시작시키고 <code>p &gt; s</code>인 동안 먼저 <code>--p</code>한 뒤 읽습니다. 배열 시작보다 앞의 포인터를 만들지 않습니다.</li></ul>
+  </article>
+<article class="topic">
+    <h3>GPS 데이터 변환 실습</h3>
+    <ul><li>간단한 CSV 한 줄을 위도·경도·설명으로 분리합니다. <code>%79[^\r\n]</code>은 최대 79자를 읽으며 개행 전까지 설명을 가져옵니다. 필드 세 개를 모두 읽었는지 확인합니다.</li><li>JSON 배열은 <code>[</code>와 <code>]</code>로 감쌉니다. 두 번째 레코드부터 앞에 쉼표를 찍으면 마지막에 여분의 쉼표가 남지 않습니다. 설명에 <code>&quot;</code>, <code>\</code>, 제어 문자가 들어가면 JSON 문자열 규칙에 따라 이스케이프합니다.</li><li>수업 예제에서는 <code>gpsdata.csv → geo2json → output.json → 웹 페이지의 지도</code> 순서로 데이터를 사용합니다.</li></ul>
+  </article>
+  </div>
+  <section class="example" aria-label="코드 예제">
+    <div class="example-caption"><h3>빈 문자열에서도 안전하게 역순 출력하기</h3><span class="lang-label">C</span></div>
+    <pre class="codeblock" tabindex="0"><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+void print_reverse(const char *start) {
+    const char *p = start + strlen(start);
+    while (p &gt; start) {
+        --p;
+        putchar((unsigned char)*p);
+    }
+    putchar(&#x27;\n&#x27;);
+}
+
+int main(void) {
+    print_reverse(&quot;camp&quot;);
+    print_reverse(&quot;&quot;);
+    return 0;
+}</code></pre>
+
+  </section>
+  <p class="note"><strong>복습 포인트</strong>　함수로 넘어간 배열의 길이는 인수로 따로 전달하세요. 입력 후 개행 제거는 입력 방식에 맞춰 판단합니다.</p>
+  <section class="sources" aria-label="참고 자료">
+    <h3>참고 자료</h3>
+    <ul class="source-list"><li>13주차 강의 PDF · 2–12쪽</li><li><a href="https://github.com/maker240305/c-cpp-class/tree/main/13%EC%A3%BC%EC%B0%A8">GitHub 13주차 · ex1–ex5, geo2json.c와 지도</a></li></ul>
+
+  </section>
+  <div class="actions"><a class="cta" href="#practice/13">이 단원 문제 풀기 →</a></div>
+</article>
+<article class="unit" data-concept="14" aria-labelledby="heading-14">
+  <header class="unit-heading">
+    <span class="unit-label">14주차</span>
+    <h2 id="heading-14">파이프와 데이터 분류</h2>
+    <p>작은 프로그램을 연결해 데이터를 가공하고, 명령행 인자로 출력 파일과 분류 기준을 지정합니다.</p>
+  </header>
+  <div class="topic-grid">
+    <article class="topic">
+    <h3>표준 스트림과 리다이렉션</h3>
+    <ul><li><code>stdin</code>은 표준 입력, <code>stdout</code>은 표준 출력, <code>stderr</code>는 오류 출력입니다. <code>&lt;</code>는 파일을 표준 입력에 연결하고, <code>&gt;</code>는 표준 출력을 파일에 새로 쓰며, <code>&gt;&gt;</code>는 끝에 추가합니다.</li><li><code>./filter &lt; gpsdata.csv | ./geo2json &gt; output.json</code>은 필터의 표준 출력을 변환기의 표준 입력으로 보냅니다. 강의의 필터는 좌표 구간 검사만 맡고 변환기가 JSON을 생성합니다. 데이터용 <code>stdout</code>과 진단용 <code>stderr</code>를 구분합니다.</li></ul>
+  </article>
+<article class="topic">
+    <h3>명령행 인자와 다중 파일 출력</h3>
+    <ul><li><code>int main(int argc, char *argv[])</code>에서 <code>argv[0]</code>은 실행 이름으로 사용된 문자열입니다. <code>./categorize red red.csv blue blue.csv rest.csv</code>에서는 <code>argc == 6</code>이고 <code>argv[1]</code>은 첫 검색어, <code>argv[2]</code>는 첫 출력 파일입니다.</li><li>수업의 분류 도구는 <code>strstr</code>로 한 줄을 검사합니다. <code>if / else if / else</code> 순서로 첫 일치를 우선해 레코드 하나를 출력 파일 하나에 보냅니다.</li><li>인자 수와 파일 열기 결과를 확인하고, 일부 열기에 실패하면 이미 연 스트림을 닫습니다. 버퍼보다 긴 줄은 <code>fgets</code> 여러 번으로 나뉠 수 있으므로 레코드 입력의 길이 조건을 정하세요.</li></ul>
+  </article>
+<article class="topic">
+    <h3>C++ 예제로 넘어가기</h3>
+    <ul><li>강의 마지막에는 <code>&lt;iostream&gt;</code>과 <code>std::cout</code>, 이름 충돌을 피하는 <code>namespace</code>, <code>A::print()</code>와 같은 이름 한정, 그리고 <code>Circle</code> 예제가 나옵니다.</li><li><code>g++ -std=c++17 circle.cpp -o circle &amp;&amp; ./circle</code>로 컴파일 성공 후 실행합니다. 클래스와 생성자는 다음 단원에서 이어집니다.</li></ul>
+  </article>
+  </div>
+  <section class="example" aria-label="코드 예제">
+    <div class="example-caption"><h3>좌표 필터 출력의 목적지 지정하기</h3><span class="lang-label">Shell</span></div>
+    <pre class="codeblock" tabindex="0"><code>cc -std=c17 geo2json2.c -o geo2json2
+cc -std=c17 geo2json.c -o geo2json
+
+./geo2json2 &lt; gpsdata.csv | ./geo2json &gt; output.json
+
+cc -std=c17 categorize.c -o categorize
+./categorize red red.csv blue blue.csv rest.csv</code></pre>
+    <p class="note"><code>geo2json2.c</code>는 강의 PDF에 나오는 필터입니다. 저장소의 <code>categorize.c</code>는 고정 입력 파일 <code>gpsdata.data</code>를 엽니다.</p>
+  </section>
+  <p class="note"><strong>복습 포인트</strong>　검색어가 두 개 모두 들어 있는 줄의 목적지는 분기 순서로 정해집니다. 오류는 데이터 스트림과 분리하세요.</p>
+  <section class="sources" aria-label="참고 자료">
+    <h3>참고 자료</h3>
+    <ul class="source-list"><li>14주차 강의 PDF · 2–15쪽</li><li><a href="https://github.com/maker240305/c-cpp-class/blob/main/13%EC%A3%BC%EC%B0%A8/geo2json.c">GitHub 13주차 · CSV 변환기</a></li><li><a href="https://github.com/maker240305/c-cpp-class/tree/main/14%EC%A3%BC%EC%B0%A8">GitHub 14주차 · categorize.c와 circle.cpp</a></li></ul>
+
+  </section>
+  <div class="actions"><a class="cta" href="#practice/14">이 단원 문제 풀기 →</a></div>
+</article>
+<article class="unit" data-concept="cpp" aria-labelledby="heading-cpp">
+  <header class="unit-heading">
+    <span class="unit-label">C++</span>
+    <h2 id="heading-cpp">클래스·객체와 생성자</h2>
+    <p>객체의 상태를 멤버에 담고, 접근 지정자와 생성자로 유효한 초기 상태를 만듭니다.</p>
+  </header>
+  <div class="topic-grid">
+    <article class="topic">
+    <h3>클래스, 객체, 캡슐화</h3>
+    <ul><li>클래스는 객체의 멤버를 정의하는 타입이며, 객체는 그 타입의 실체입니다. 멤버 변수는 상태를 담고, 멤버 함수는 상태를 읽거나 변경합니다.</li><li><code>class</code>의 기본 접근 지정자는 <code>private</code>입니다. <code>public</code> 멤버는 바깥 코드에서 사용할 수 있습니다. 상태를 <code>private</code>으로 두고 공개 함수를 통해 필요한 동작만 제공하면 상태 관리 규칙을 한곳에 둘 수 있습니다.</li><li><code>box.area()</code>처럼 점으로 공개 멤버를 호출합니다. 클래스 밖에서 멤버 함수를 정의할 때는 <code>int Box::area() const</code>처럼 <code>클래스명::</code>을 붙이고 선언과 서명을 맞춥니다. 클래스 정의 끝에는 세미콜론을 붙입니다.</li></ul>
+  </article>
+<article class="topic">
+    <h3>생성자 오버로딩과 기본 생성자</h3>
+    <ul><li>생성자는 객체가 초기화될 때 자동으로 호출됩니다. 클래스와 이름이 같고 반환형을 쓰지 않습니다. <code>Box b;</code>는 인수 없이, <code>Box b(3, 4);</code>는 두 인수를 받아 생성합니다. <code>Box b();</code>는 함수 선언으로 해석됩니다.</li><li>매개변수 구성이 다른 생성자를 여러 개 둘 수 있습니다. 기본 생성자는 인수 없이 호출할 수 있는 생성자입니다. 사용자가 생성자를 선언하지 않으면 컴파일러가 기본 생성자를 암시적으로 선언하며, 멤버에 따라 삭제될 수 있습니다.</li><li><code>Box(int w, int h)</code>만 선언하면 <code>Box b;</code>에 필요한 생성자가 자동으로 추가되지 않습니다. 초기값이 없는 내장 타입의 멤버는 기본 생성으로 값이 정해지는지 확인하세요.</li></ul>
+  </article>
+<article class="topic">
+    <h3>멤버 초기화와 위임 생성자</h3>
+    <ul><li><code>Box::Box(int w, int h) : width(w), height(h) {}</code>는 본문 실행 전에 멤버를 초기화합니다. 실제 초기화 순서는 클래스에서 멤버가 선언된 순서입니다. <code>int width = 1;</code>처럼 클래스 정의에서 기본 멤버 초기값을 둘 수도 있습니다.</li><li><code>Box::Box() : Box(1, 1) {}</code>는 초기화 전체를 같은 클래스의 다른 생성자에 위임합니다. 위임받은 생성자 본문이 끝난 뒤 위임하는 생성자의 본문이 실행됩니다.</li><li>명품 C++ 예제의 <code>Circle</code>, <code>Point</code>, <code>Rectangle</code>처럼 인수 없이·한 개로·여러 개로 생성했을 때 선택되는 생성자와 각 멤버 값을 추적하세요.</li></ul>
+  </article>
+  </div>
+  <section class="example" aria-label="코드 예제">
+    <div class="example-caption"><h3>위임 생성자로 상자의 초기화 코드 모으기</h3><span class="lang-label">C++</span></div>
+    <pre class="codeblock" tabindex="0"><code>#include &lt;iostream&gt;
+
+class Box {
+    int width;
+    int height;
+
+public:
+    Box();
+    Box(int w, int h);
+    int area() const;
+};
+
+Box::Box() : Box(1, 1) {}
+Box::Box(int w, int h) : width(w), height(h) {}
+
+int Box::area() const {
+    return width * height;
+}
+
+int main() {
+    Box small;
+    Box wide(3, 4);
+    std::cout &lt;&lt; small.area() &lt;&lt; &#x27; &#x27; &lt;&lt; wide.area() &lt;&lt; &#x27;\n&#x27;;
+}</code></pre>
+
+  </section>
+  <p class="note"><strong>복습 포인트</strong>　인수를 보고 생성자 후보를 결정한 뒤, 멤버 초기화와 생성자 본문의 실행 순서를 추적하세요.</p>
+  <section class="sources" aria-label="참고 자료">
+    <h3>참고 자료</h3>
+    <ul class="source-list"><li>명품 C++ 프로그래밍 · 클래스와 객체 2–30쪽</li><li>14주차 강의 PDF · C++와 Circle 11–15쪽</li><li><a href="https://github.com/maker240305/c-cpp-class/blob/main/14%EC%A3%BC%EC%B0%A8/circle.cpp">GitHub 14주차 · circle.cpp</a></li></ul>
+
+  </section>
+  <div class="actions"><a class="cta" href="#practice/cpp">이 단원 문제 풀기 →</a></div>
+</article>
+      </section>
+      <section aria-labelledby="tab-practice" id="panel-practice" role="tabpanel" tabindex="0" hidden>
+        <header class="unit-heading">
+          <span class="unit-label" id="practice-scope">전 범위</span>
+          <h2 id="practice-title">연습문제</h2>
+          <p>객관식은 답을 선택해 채점하고, 나머지 문항은 모범답안과 비교하세요.</p>
+        </header>
+        <div class="progress-box">
+          <strong id="progress-label">답안 작성</strong>
+          <progress id="progress" aria-labelledby="progress-label" value="0" max="35"></progress>
+          <span id="progress-text" class="mono" role="status">0 / 35</span>
+          <span class="progress-help" id="storage-note">이 브라우저에 자동 저장</span>
+        </div>
+<section class="quiz-group" data-practice="9" data-label="9주차">
+<h3>9주차 · 조건문과 반복문</h3>
+<article class="question" data-question="1" data-correct="2">
+  <header class="question-header">
+    <span class="question-number">01</span>
+    <h4 id="q-title-1">겹치는 점수 구간</h4>
+    <span class="question-kind">객관식</span>
+  </header>
+  <p class="question-prompt">다음 코드가 출력하는 값은?</p>
+  <pre class="codeblock" tabindex="0"><code>int score = 94;
+if (score &gt;= 70) puts(&quot;B&quot;);
+else if (score &gt;= 90) puts(&quot;A&quot;);
+else puts(&quot;C&quot;);</code></pre>
+  <form autocomplete="off">
+    <fieldset class="choices" aria-labelledby="q-title-1"><label class="choice"><input type="radio" name="q-1" value="1"><span>A</span></label><label class="choice"><input type="radio" name="q-1" value="2"><span>B</span></label><label class="choice"><input type="radio" name="q-1" value="3"><span>C</span></label><label class="choice"><input type="radio" name="q-1" value="4"><span>A와 B 모두</span></label></fieldset>
+    <button class="verify" type="submit">정답 확인</button>
+    <span class="result" role="status"></span>
+  </form>
+  <details>
+    <summary>정답과 해설</summary>
+    <div class="solution-body">
+      <p><strong>정답 2번</strong> · B</p>
+      <p><code>score &gt;= 70</code>이 먼저 참이므로 B를 출력한 뒤 조건문을 빠져나옵니다. 높은 등급을 우선하려면 90부터 검사합니다.</p>
+    </div>
+  </details>
+</article>
+<article class="question" data-question="2" data-correct="4">
+  <header class="question-header">
+    <span class="question-number">02</span>
+    <h4 id="q-title-2">break가 없는 분기</h4>
+    <span class="question-kind">객관식</span>
+  </header>
+  <p class="question-prompt">아래 코드가 줄바꿈 없이 출력하는 문자열은?</p>
+  <pre class="codeblock" tabindex="0"><code>switch (1) {
+case 1: printf(&quot;X&quot;);
+case 2: printf(&quot;Y&quot;); break;
+default: printf(&quot;Z&quot;);
+}</code></pre>
+  <form autocomplete="off">
+    <fieldset class="choices" aria-labelledby="q-title-2"><label class="choice"><input type="radio" name="q-2" value="1"><span>X</span></label><label class="choice"><input type="radio" name="q-2" value="2"><span>Y</span></label><label class="choice"><input type="radio" name="q-2" value="3"><span>XYZ</span></label><label class="choice"><input type="radio" name="q-2" value="4"><span>XY</span></label></fieldset>
+    <button class="verify" type="submit">정답 확인</button>
+    <span class="result" role="status"></span>
+  </form>
+  <details>
+    <summary>정답과 해설</summary>
+    <div class="solution-body">
+      <p><strong>정답 4번</strong> · XY</p>
+      <p><code>case 1</code>에서 X를 쓴 뒤 <code>break</code> 없이 <code>case 2</code>로 이어져 Y를 씁니다. 그곳의 <code>break</code>로 빠져나옵니다.</p>
+    </div>
+  </details>
+</article>
+<article class="question" data-question="3" data-correct="3">
+  <header class="question-header">
+    <span class="question-number">03</span>
+    <h4 id="q-title-3">짝수만 누적하기</h4>
+    <span class="question-kind">객관식</span>
+  </header>
+  <p class="question-prompt">반복문이 끝났을 때 <code>sum</code>은 얼마인가요?</p>
+  <pre class="codeblock" tabindex="0"><code>int sum = 0;
+for (int i = 1; i &lt;= 6; ++i) {
+    if (i % 2 != 0) continue;
+    sum += i;
+}</code></pre>
+  <form autocomplete="off">
+    <fieldset class="choices" aria-labelledby="q-title-3"><label class="choice"><input type="radio" name="q-3" value="1"><span>6</span></label><label class="choice"><input type="radio" name="q-3" value="2"><span>9</span></label><label class="choice"><input type="radio" name="q-3" value="3"><span>12</span></label><label class="choice"><input type="radio" name="q-3" value="4"><span>21</span></label></fieldset>
+    <button class="verify" type="submit">정답 확인</button>
+    <span class="result" role="status"></span>
+  </form>
+  <details>
+    <summary>정답과 해설</summary>
+    <div class="solution-body">
+      <p><strong>정답 3번</strong> · 12</p>
+      <p>홀수에서는 <code>continue</code>로 합산을 건너뜁니다. 짝수 2, 4, 6을 더하면 12입니다.</p>
+    </div>
+  </details>
+</article>
+<article class="question" data-question="4">
+  <header class="question-header">
+    <span class="question-number">04</span>
+    <h4 id="q-title-4">종료값 전에 평균 구하기</h4>
+    <span class="question-kind">코드 작성</span>
+  </header>
+  <p class="question-prompt">정수를 읽다가 0을 만나면 멈춥니다. 그 앞의 수만 집계해 개수와 평균을 출력하세요. 0이 첫 값이면 <code>empty</code>를 출력합니다. 각 수는 −1000~1000이고 유효 입력은 최대 100개입니다.</p>
+
+  <label class="answer-label" for="answer-4">내 답안</label>
+  <textarea id="answer-4" spellcheck="false" autocomplete="off" rows="4"></textarea>
+  <details>
+    <summary>모범답안과 해설</summary>
+    <div class="solution-body">
+      <pre class="codeblock" tabindex="0"><code>int value, count = 0, sum = 0;
+while (scanf(&quot;%d&quot;, &amp;value) == 1 &amp;&amp; value != 0) {
+    ++count;
+    sum += value;
+}
+if (count == 0) puts(&quot;empty&quot;);
+else printf(&quot;%d %.2f\n&quot;, count, (double)sum / count);</code></pre>
+      <p><code>scanf</code> 성공을 먼저 확인합니다. 0을 제외하고, 개수가 양수인 경우에만 실수 나눗셈을 합니다.</p>
+    </div>
+  </details>
+</article>
+<article class="question" data-question="5">
+  <header class="question-header">
+    <span class="question-number">05</span>
+    <h4 id="q-title-5">오른쪽으로 정렬한 계단</h4>
+    <span class="question-kind">코드 작성</span>
+  </header>
+  <p class="question-prompt">높이 <code>n</code>이 양수일 때, 공백과 <code>#</code>으로 오른쪽 정렬 계단을 그리는 반복문을 작성하세요. <code>n == 3</code>이면 아래처럼 출력합니다.</p>
+  <pre class="codeblock" tabindex="0"><code>  #
+ ##
+###</code></pre>
+  <label class="answer-label" for="answer-5">내 답안</label>
+  <textarea id="answer-5" spellcheck="false" autocomplete="off" rows="4"></textarea>
+  <details>
+    <summary>모범답안과 해설</summary>
+    <div class="solution-body">
+      <pre class="codeblock" tabindex="0"><code>for (int row = 1; row &lt;= n; ++row) {
+    for (int gap = 0; gap &lt; n - row; ++gap) putchar(&#x27; &#x27;);
+    for (int mark = 0; mark &lt; row; ++mark) putchar(&#x27;#&#x27;);
+    putchar(&#x27;\n&#x27;);
+}</code></pre>
+      <p>행 번호가 <code>row</code>라면 앞 공백은 <code>n - row</code>개, 기호는 <code>row</code>개입니다.</p>
+    </div>
+  </details>
+</article>
+</section>
+<section class="quiz-group" data-practice="10" data-label="10주차">
+<h3>10주차 · 배열과 문자열</h3>
+<article class="question" data-question="6" data-correct="3">
+  <header class="question-header">
+    <span class="question-number">06</span>
+    <h4 id="q-title-6">이진 탐색의 첫 번째 갱신</h4>
+    <span class="question-kind">객관식</span>
+  </header>
+  <p class="question-prompt">오름차순 배열 <code>{2, 5, 8, 11, 17, 23, 31}</code>에서 <code>23</code>을 찾습니다. 초기 탐색 범위가 <code>left=0, right=6</code>이면 첫 비교 후 남는 인덱스 구간은?</p>
+
+  <form autocomplete="off">
+    <fieldset class="choices" aria-labelledby="q-title-6"><label class="choice"><input type="radio" name="q-6" value="1"><span>0–2</span></label><label class="choice"><input type="radio" name="q-6" value="2"><span>3–6</span></label><label class="choice"><input type="radio" name="q-6" value="3"><span>4–6</span></label><label class="choice"><input type="radio" name="q-6" value="4"><span>5–6</span></label></fieldset>
+    <button class="verify" type="submit">정답 확인</button>
+    <span class="result" role="status"></span>
+  </form>
+  <details>
+    <summary>정답과 해설</summary>
+    <div class="solution-body">
+      <p><strong>정답 3번</strong> · 4–6</p>
+      <p>중간 인덱스는 3, 값은 11입니다. 목표 값이 더 크므로 <code>left = mid + 1</code>로 4부터 탐색합니다.</p>
+    </div>
+  </details>
+</article>
+<article class="question" data-question="7" data-correct="1">
+  <header class="question-header">
+    <span class="question-number">07</span>
+    <h4 id="q-title-7">널 문자와 배열 용량</h4>
+    <span class="question-kind">객관식</span>
+  </header>
+  <p class="question-prompt">다음 코드의 출력 값은?</p>
+  <pre class="codeblock" tabindex="0"><code>char label[6] = &quot;RUST&quot;;
+label[1] = &#x27;\0&#x27;;
+printf(&quot;%zu %zu\n&quot;, strlen(label), sizeof label);</code></pre>
+  <form autocomplete="off">
+    <fieldset class="choices" aria-labelledby="q-title-7"><label class="choice"><input type="radio" name="q-7" value="1"><span>1 6</span></label><label class="choice"><input type="radio" name="q-7" value="2"><span>4 6</span></label><label class="choice"><input type="radio" name="q-7" value="3"><span>5 6</span></label><label class="choice"><input type="radio" name="q-7" value="4"><span>1 2</span></label></fieldset>
+    <button class="verify" type="submit">정답 확인</button>
+    <span class="result" role="status"></span>
+  </form>
+  <details>
+    <summary>정답과 해설</summary>
+    <div class="solution-body">
+      <p><strong>정답 1번</strong> · 1 6</p>
+      <p>첫 번째 널 문자 앞에는 R만 남습니다. <code>strlen</code>은 1을 반환하고 <code>sizeof</code>는 배열 전체 6바이트를 반환합니다.</p>
+    </div>
+  </details>
+</article>
+<article class="question" data-question="8" data-correct="4">
+  <header class="question-header">
+    <span class="question-number">08</span>
+    <h4 id="q-title-8">문자열 내용 비교</h4>
+    <span class="question-kind">객관식</span>
+  </header>
+  <p class="question-prompt"><code>const char *a</code>와 <code>const char *b</code>가 유효한 널 종료 문자열을 가리킵니다. 두 문자열의 내용이 같은지 검사하는 식은?</p>
+
+  <form autocomplete="off">
+    <fieldset class="choices" aria-labelledby="q-title-8"><label class="choice"><input type="radio" name="q-8" value="1"><span><code>a == b</code></span></label><label class="choice"><input type="radio" name="q-8" value="2"><span><code>strlen(a) == strlen(b)</code></span></label><label class="choice"><input type="radio" name="q-8" value="3"><span><code>strcmp(a, b) == 1</code></span></label><label class="choice"><input type="radio" name="q-8" value="4"><span><code>strcmp(a, b) == 0</code></span></label></fieldset>
+    <button class="verify" type="submit">정답 확인</button>
+    <span class="result" role="status"></span>
+  </form>
+  <details>
+    <summary>정답과 해설</summary>
+    <div class="solution-body">
+      <p><strong>정답 4번</strong> · <code>strcmp(a, b) == 0</code></p>
+      <p><code>strcmp</code>는 문자열 내용이 같으면 0을 반환합니다. 길이가 같아도 내용이 다를 수 있고, <code>a == b</code>는 주소를 비교합니다.</p>
+    </div>
+  </details>
+</article>
+<article class="question" data-question="9">
+  <header class="question-header">
+    <span class="question-number">09</span>
+    <h4 id="q-title-9">두 행의 점수 합 출력</h4>
+    <span class="question-kind">코드 작성</span>
+  </header>
+  <p class="question-prompt">아래 배열에서 각 행의 합을 한 줄에 하나씩 출력하는 중첩 반복문을 작성하세요.</p>
+  <pre class="codeblock" tabindex="0"><code>int scores[2][3] = {{2, 4, 6}, {3, 5, 7}};</code></pre>
+  <label class="answer-label" for="answer-9">내 답안</label>
+  <textarea id="answer-9" spellcheck="false" autocomplete="off" rows="4"></textarea>
+  <details>
+    <summary>모범답안과 해설</summary>
+    <div class="solution-body">
+      <pre class="codeblock" tabindex="0"><code>for (int row = 0; row &lt; 2; ++row) {
+    int total = 0;
+    for (int column = 0; column &lt; 3; ++column)
+        total += scores[row][column];
+    printf(&quot;%d\n&quot;, total);
+}</code></pre>
+      <p>합계는 각 행을 시작할 때 0으로 초기화합니다. 출력은 12, 15 순서입니다.</p>
+    </div>
+  </details>
+</article>
+<article class="question" data-question="10">
+  <header class="question-header">
+    <span class="question-number">10</span>
+    <h4 id="q-title-10">공백이 있는 제목 읽기</h4>
+    <span class="question-kind">코드 작성</span>
+  </header>
+  <p class="question-prompt"><code>char title[24]</code>에 공백을 포함한 제목을 표준 입력에서 읽으세요. 성공한 경우에만 끝의 개행을 제거해 출력합니다.</p>
+
+  <label class="answer-label" for="answer-10">내 답안</label>
+  <textarea id="answer-10" spellcheck="false" autocomplete="off" rows="4"></textarea>
+  <details>
+    <summary>모범답안과 해설</summary>
+    <div class="solution-body">
+      <pre class="codeblock" tabindex="0"><code>// &lt;stdio.h&gt;와 &lt;string.h&gt; 필요
+char title[24];
+if (fgets(title, sizeof title, stdin) != NULL) {
+    title[strcspn(title, &quot;\r\n&quot;)] = &#x27;\0&#x27;;
+    puts(title);
+}</code></pre>
+      <p><code>fgets</code>에는 배열의 용량을 전달합니다. 개행이 없으면 <code>strcspn</code>의 결과가 기존 널 문자 인덱스이므로 같은 위치에 널을 써도 안전합니다.</p>
+    </div>
+  </details>
+</article>
+</section>
+<section class="quiz-group" data-practice="11" data-label="11주차">
+<h3>11주차 · 구조체와 자료형</h3>
+<article class="question" data-question="11" data-correct="2">
+  <header class="question-header">
+    <span class="question-number">11</span>
+    <h4 id="q-title-11">구조체 복사본 바꾸기</h4>
+    <span class="question-kind">객관식</span>
+  </header>
+  <p class="question-prompt">아래 코드가 출력하는 값은?</p>
+  <pre class="codeblock" tabindex="0"><code>struct Mark { int score; };
+struct Mark original = {10};
+struct Mark copy = original;
+copy.score += 7;
+printf(&quot;%d %d&quot;, original.score, copy.score);</code></pre>
+  <form autocomplete="off">
+    <fieldset class="choices" aria-labelledby="q-title-11"><label class="choice"><input type="radio" name="q-11" value="1"><span>17 10</span></label><label class="choice"><input type="radio" name="q-11" value="2"><span>10 17</span></label><label class="choice"><input type="radio" name="q-11" value="3"><span>17 17</span></label><label class="choice"><input type="radio" name="q-11" value="4"><span>10 10</span></label></fieldset>
+    <button class="verify" type="submit">정답 확인</button>
+    <span class="result" role="status"></span>
+  </form>
+  <details>
+    <summary>정답과 해설</summary>
+    <div class="solution-body">
+      <p><strong>정답 2번</strong> · 10 17</p>
+      <p><code>copy = original</code>은 구조체의 값을 복사합니다. 여기서 <code>score</code>는 독립된 정수 멤버이므로 복사본을 수정해도 원본은 10입니다.</p>
+    </div>
+  </details>
+</article>
+<article class="question" data-question="12" data-correct="4">
+  <header class="question-header">
+    <span class="question-number">12</span>
+    <h4 id="q-title-12">열거 상수의 값</h4>
+    <span class="question-kind">객관식</span>
+  </header>
+  <p class="question-prompt"><code>SENT</code>와 <code>RETRY</code>의 값은 각각 얼마인가요?</p>
+  <pre class="codeblock" tabindex="0"><code>enum Flag { READY = 4, SENT, FAILED = 9, RETRY };</code></pre>
+  <form autocomplete="off">
+    <fieldset class="choices" aria-labelledby="q-title-12"><label class="choice"><input type="radio" name="q-12" value="1"><span>4와 9</span></label><label class="choice"><input type="radio" name="q-12" value="2"><span>4와 10</span></label><label class="choice"><input type="radio" name="q-12" value="3"><span>5와 9</span></label><label class="choice"><input type="radio" name="q-12" value="4"><span>5와 10</span></label></fieldset>
+    <button class="verify" type="submit">정답 확인</button>
+    <span class="result" role="status"></span>
+  </form>
+  <details>
+    <summary>정답과 해설</summary>
+    <div class="solution-body">
+      <p><strong>정답 4번</strong> · 5와 10</p>
+      <p>값을 생략하면 직전 상수에 1을 더합니다. <code>SENT</code>는 4+1, <code>RETRY</code>는 9+1입니다.</p>
+    </div>
+  </details>
+</article>
+<article class="question" data-question="13" data-correct="1">
+  <header class="question-header">
+    <span class="question-number">13</span>
+    <h4 id="q-title-13">공용체의 저장 공간</h4>
+    <span class="question-kind">객관식</span>
+  </header>
+  <p class="question-prompt">공용체 멤버의 저장 공간에 대한 설명으로 옳은 것은?</p>
+
+  <form autocomplete="off">
+    <fieldset class="choices" aria-labelledby="q-title-13"><label class="choice"><input type="radio" name="q-13" value="1"><span>멤버들은 저장 공간을 공유한다.</span></label><label class="choice"><input type="radio" name="q-13" value="2"><span>모든 멤버가 별도의 공간을 갖는다.</span></label><label class="choice"><input type="radio" name="q-13" value="3"><span>크기는 반드시 가장 작은 멤버의 크기다.</span></label><label class="choice"><input type="radio" name="q-13" value="4"><span>항상 모든 멤버의 바이트 수를 더한 크기다.</span></label></fieldset>
+    <button class="verify" type="submit">정답 확인</button>
+    <span class="result" role="status"></span>
+  </form>
+  <details>
+    <summary>정답과 해설</summary>
+    <div class="solution-body">
+      <p><strong>정답 1번</strong> · 멤버들은 저장 공간을 공유한다.</p>
+      <p><code>union</code>은 멤버들이 같은 저장 공간을 공유하며, 가장 큰 멤버를 담을 수 있어야 합니다. 정렬 요구로 크기가 늘 수 있습니다.</p>
+    </div>
+  </details>
+</article>
+<article class="question" data-question="14">
+  <header class="question-header">
+    <span class="question-number">14</span>
+    <h4 id="q-title-14">재고를 원본에서 갱신하기</h4>
+    <span class="question-kind">코드 작성</span>
+  </header>
+  <p class="question-prompt"><code>restock(&amp;stock[1], 3)</code>을 호출하면 두 번째 제품의 재고가 3 증가하도록 <code>restock</code>의 정의를 작성하세요. 배열과 호출은 이미 존재한다고 가정합니다.</p>
+  <pre class="codeblock" tabindex="0"><code>struct Stock { char name[20]; int quantity; };</code></pre>
+  <label class="answer-label" for="answer-14">내 답안</label>
+  <textarea id="answer-14" spellcheck="false" autocomplete="off" rows="4"></textarea>
+  <details>
+    <summary>모범답안과 해설</summary>
+    <div class="solution-body">
+      <pre class="codeblock" tabindex="0"><code>void restock(struct Stock *item, int amount) {
+    item-&gt;quantity += amount;
+}</code></pre>
+      <p>구조체 주소를 받고 <code>-&gt;</code>를 사용해 원본 멤버를 바꿉니다.</p>
+    </div>
+  </details>
+</article>
+<article class="question" data-question="15">
+  <header class="question-header">
+    <span class="question-number">15</span>
+    <h4 id="q-title-15">같은 점수에서 먼저 나온 학생</h4>
+    <span class="question-kind">코드 작성</span>
+  </header>
+  <p class="question-prompt"><code>n &gt; 0</code>인 구조체 배열에서 가장 높은 점수의 인덱스를 반환하세요. 동점이면 앞 인덱스를 고릅니다.</p>
+  <pre class="codeblock" tabindex="0"><code>struct Result { char name[20]; int score; };
+int top_index(const struct Result entries[], int n);</code></pre>
+  <label class="answer-label" for="answer-15">내 답안</label>
+  <textarea id="answer-15" spellcheck="false" autocomplete="off" rows="4"></textarea>
+  <details>
+    <summary>모범답안과 해설</summary>
+    <div class="solution-body">
+      <pre class="codeblock" tabindex="0"><code>int top_index(const struct Result entries[], int n) {
+    int best = 0;
+    for (int i = 1; i &lt; n; ++i)
+        if (entries[i].score &gt; entries[best].score) best = i;
+    return best;
+}</code></pre>
+      <p>첫 원소를 후보로 두고, 더 높은 점수가 나올 때만 갱신하면 동점에서 앞의 인덱스가 유지됩니다.</p>
+    </div>
+  </details>
+</article>
+</section>
+<section class="quiz-group" data-practice="12" data-label="12주차">
+<h3>12주차 · 파일 입출력과 전처리</h3>
+<article class="question" data-question="16" data-correct="2">
+  <header class="question-header">
+    <span class="question-number">16</span>
+    <h4 id="q-title-16">기존 기록 보존하기</h4>
+    <span class="question-kind">객관식</span>
+  </header>
+  <p class="question-prompt"><code>log.txt</code>에 현재 내용은 보존하고 마지막에 한 줄을 더 쓰려고 합니다. 열기 모드는?</p>
+
+  <form autocomplete="off">
+    <fieldset class="choices" aria-labelledby="q-title-16"><label class="choice"><input type="radio" name="q-16" value="1"><span><code>&quot;w&quot;</code></span></label><label class="choice"><input type="radio" name="q-16" value="2"><span><code>&quot;a&quot;</code></span></label><label class="choice"><input type="radio" name="q-16" value="3"><span><code>&quot;r&quot;</code></span></label><label class="choice"><input type="radio" name="q-16" value="4"><span><code>&quot;wb&quot;</code></span></label></fieldset>
+    <button class="verify" type="submit">정답 확인</button>
+    <span class="result" role="status"></span>
+  </form>
+  <details>
+    <summary>정답과 해설</summary>
+    <div class="solution-body">
+      <p><strong>정답 2번</strong> · <code>&quot;a&quot;</code></p>
+      <p><code>&quot;a&quot;</code>는 끝에 추가하는 모드입니다. <code>&quot;w&quot;</code>와 <code>&quot;wb&quot;</code>는 기존 파일을 열면서 내용을 비웁니다.</p>
+    </div>
+  </details>
+</article>
+<article class="question" data-question="17" data-correct="4">
+  <header class="question-header">
+    <span class="question-number">17</span>
+    <h4 id="q-title-17">매크로 치환과 우선순위</h4>
+    <span class="question-kind">객관식</span>
+  </header>
+  <p class="question-prompt"><code>n</code>에 저장되는 값은?</p>
+  <pre class="codeblock" tabindex="0"><code>#define SQUARE(x) x * x
+int n = SQUARE(2 + 3);</code></pre>
+  <form autocomplete="off">
+    <fieldset class="choices" aria-labelledby="q-title-17"><label class="choice"><input type="radio" name="q-17" value="1"><span>25</span></label><label class="choice"><input type="radio" name="q-17" value="2"><span>12</span></label><label class="choice"><input type="radio" name="q-17" value="3"><span>19</span></label><label class="choice"><input type="radio" name="q-17" value="4"><span>11</span></label></fieldset>
+    <button class="verify" type="submit">정답 확인</button>
+    <span class="result" role="status"></span>
+  </form>
+  <details>
+    <summary>정답과 해설</summary>
+    <div class="solution-body">
+      <p><strong>정답 4번</strong> · 11</p>
+      <p>전처리 후 식이 <code>2 + 3 * 2 + 3</code>으로 펼쳐집니다. 곱셈이 먼저이므로 <code>2 + 6 + 3</code>은 11입니다.</p>
+    </div>
+  </details>
+</article>
+<article class="question" data-question="18" data-correct="1">
+  <header class="question-header">
+    <span class="question-number">18</span>
+    <h4 id="q-title-18">이진 읽기 반환값 해석</h4>
+    <span class="question-kind">객관식</span>
+  </header>
+  <p class="question-prompt">아래 <code>n</code>이 2라면 무슨 뜻인가요?</p>
+  <pre class="codeblock" tabindex="0"><code>int data[4];
+size_t n = fread(data, sizeof data[0], 4, fp);</code></pre>
+  <form autocomplete="off">
+    <fieldset class="choices" aria-labelledby="q-title-18"><label class="choice"><input type="radio" name="q-18" value="1"><span>int 원소 두 개를 읽었다.</span></label><label class="choice"><input type="radio" name="q-18" value="2"><span>2바이트만 읽었다.</span></label><label class="choice"><input type="radio" name="q-18" value="3"><span>원소 네 개를 읽고 두 개를 버렸다.</span></label><label class="choice"><input type="radio" name="q-18" value="4"><span>파일을 열지 못했다.</span></label></fieldset>
+    <button class="verify" type="submit">정답 확인</button>
+    <span class="result" role="status"></span>
+  </form>
+  <details>
+    <summary>정답과 해설</summary>
+    <div class="solution-body">
+      <p><strong>정답 1번</strong> · int 원소 두 개를 읽었다.</p>
+      <p><code>fread</code>의 반환값은 완전히 읽은 원소 개수입니다. 원소 크기는 두 번째 인수에 있습니다.</p>
+    </div>
+  </details>
+</article>
+<article class="question" data-question="19">
+  <header class="question-header">
+    <span class="question-number">19</span>
+    <h4 id="q-title-19">정상 레코드만 합계에 포함하기</h4>
+    <span class="question-kind">코드 작성</span>
+  </header>
+  <p class="question-prompt">열기에 성공한 <code>FILE *fp</code>에 각 줄이 공백 없는 이름과 정수 점수로 되어 있습니다. 이름 버퍼는 16바이트입니다. 먼저 만나는 변환 실패나 EOF에서 멈추고 성공한 레코드들의 점수 합과 개수를 출력하세요. 점수 합은 <code>int</code> 범위입니다.</p>
+
+  <label class="answer-label" for="answer-19">내 답안</label>
+  <textarea id="answer-19" spellcheck="false" autocomplete="off" rows="4"></textarea>
+  <details>
+    <summary>모범답안과 해설</summary>
+    <div class="solution-body">
+      <pre class="codeblock" tabindex="0"><code>char name[16];
+int score, total = 0, count = 0;
+while (fscanf(fp, &quot;%15s %d&quot;, name, &amp;score) == 2) {
+    total += score;
+    ++count;
+}
+printf(&quot;%d %d\n&quot;, total, count);</code></pre>
+      <p>입력 폭은 널 자리 하나를 남겨 15로 제한합니다. 점수의 주소를 전달하고 대입 수가 2일 때만 결과를 집계합니다.</p>
+    </div>
+  </details>
+</article>
+<article class="question" data-question="20">
+  <header class="question-header">
+    <span class="question-number">20</span>
+    <h4 id="q-title-20">헤더에서 실행 파일까지</h4>
+    <span class="question-kind">서술형</span>
+  </header>
+  <p class="question-prompt"><code>main.c</code>가 <code>stats.c</code>에 정의된 <code>int max_score(int a, int b)</code>를 호출합니다. 중복 포함을 막는 <code>stats.h</code>를 쓰고, 목적 파일 생성과 링크 명령을 적으세요.</p>
+
+  <label class="answer-label" for="answer-20">내 답안</label>
+  <textarea id="answer-20" spellcheck="false" autocomplete="off" rows="4"></textarea>
+  <details>
+    <summary>모범답안과 해설</summary>
+    <div class="solution-body">
+      <pre class="codeblock" tabindex="0"><code>/* stats.h */
+#ifndef STATS_H
+#define STATS_H
+int max_score(int a, int b);
+#endif
+
+# 터미널에서
+cc -std=c17 -c main.c stats.c
+cc main.o stats.o -o scores</code></pre>
+      <p>두 C 파일은 모두 <code>stats.h</code>를 포함할 수 있습니다. 함수 정의는 <code>stats.c</code>에 한 번 두고, 목적 파일들을 함께 링크합니다.</p>
+    </div>
+  </details>
+</article>
+</section>
+<section class="quiz-group" data-practice="13" data-label="13주차">
+<h3>13주차 · 포인터와 문자열 응용</h3>
+<article class="question" data-question="21" data-correct="4">
+  <header class="question-header">
+    <span class="question-number">21</span>
+    <h4 id="q-title-21">포인터 증가와 배열 인덱스</h4>
+    <span class="question-kind">객관식</span>
+  </header>
+  <p class="question-prompt">아래 코드가 출력하는 값은?</p>
+  <pre class="codeblock" tabindex="0"><code>int a[] = {4, 9, 12, 18};
+int *p = a;
+++p;
+printf(&quot;%d %d&quot;, *p, p[2]);</code></pre>
+  <form autocomplete="off">
+    <fieldset class="choices" aria-labelledby="q-title-21"><label class="choice"><input type="radio" name="q-21" value="1"><span><code>4 12</code></span></label><label class="choice"><input type="radio" name="q-21" value="2"><span><code>4 18</code></span></label><label class="choice"><input type="radio" name="q-21" value="3"><span><code>9 12</code></span></label><label class="choice"><input type="radio" name="q-21" value="4"><span><code>9 18</code></span></label></fieldset>
+    <button class="verify" type="submit">정답 확인</button>
+    <span class="result" role="status"></span>
+  </form>
+  <details>
+    <summary>정답과 해설</summary>
+    <div class="solution-body">
+      <p><strong>정답 4번</strong> · <code>9 18</code></p>
+      <p><code>++p</code>로 두 번째 원소를 가리킵니다. <code>p[2]</code>는 거기서 두 칸 이동한 배열 인덱스 3의 값입니다.</p>
+    </div>
+  </details>
+</article>
+<article class="question" data-question="22" data-correct="3">
+  <header class="question-header">
+    <span class="question-number">22</span>
+    <h4 id="q-title-22">배열 매개변수와 sizeof</h4>
+    <span class="question-kind">객관식</span>
+  </header>
+  <p class="question-prompt"><code>void run(int a[6])</code> 안에서 <code>sizeof a</code>가 나타내는 것은?</p>
+
+  <form autocomplete="off">
+    <fieldset class="choices" aria-labelledby="q-title-22"><label class="choice"><input type="radio" name="q-22" value="1"><span>int 한 개의 크기</span></label><label class="choice"><input type="radio" name="q-22" value="2"><span>int 6개의 전체 크기</span></label><label class="choice"><input type="radio" name="q-22" value="3"><span>int 포인터의 크기</span></label><label class="choice"><input type="radio" name="q-22" value="4"><span>함수 인자로 전달한 값에 따라 매번 달라지는 크기</span></label></fieldset>
+    <button class="verify" type="submit">정답 확인</button>
+    <span class="result" role="status"></span>
+  </form>
+  <details>
+    <summary>정답과 해설</summary>
+    <div class="solution-body">
+      <p><strong>정답 3번</strong> · int 포인터의 크기</p>
+      <p>함수 매개변수에 쓴 배열 선언은 포인터 선언으로 조정됩니다. 원소 수는 별도 인자로 넘깁니다.</p>
+    </div>
+  </details>
+</article>
+<article class="question" data-question="23" data-correct="1">
+  <header class="question-header">
+    <span class="question-number">23</span>
+    <h4 id="q-title-23">JSON 레코드 사이 쉼표</h4>
+    <span class="question-kind">객관식</span>
+  </header>
+  <p class="question-prompt">레코드 두 개를 JSON 배열로 쓸 때 형태가 올바른 것은?</p>
+
+  <form autocomplete="off">
+    <fieldset class="choices" aria-labelledby="q-title-23"><label class="choice"><input type="radio" name="q-23" value="1"><span><code>[{&quot;id&quot;:1},{&quot;id&quot;:2}]</code></span></label><label class="choice"><input type="radio" name="q-23" value="2"><span><code>[{&quot;id&quot;:1},{&quot;id&quot;:2},]</code></span></label><label class="choice"><input type="radio" name="q-23" value="3"><span><code>[{&quot;id&quot;:1}{&quot;id&quot;:2}]</code></span></label><label class="choice"><input type="radio" name="q-23" value="4"><span><code>{&quot;id&quot;:1},{&quot;id&quot;:2}</code></span></label></fieldset>
+    <button class="verify" type="submit">정답 확인</button>
+    <span class="result" role="status"></span>
+  </form>
+  <details>
+    <summary>정답과 해설</summary>
+    <div class="solution-body">
+      <p><strong>정답 1번</strong> · <code>[{&quot;id&quot;:1},{&quot;id&quot;:2}]</code></p>
+      <p>JSON 배열은 대괄호로 감싸고 원소 사이에 쉼표 한 개를 넣습니다. 마지막 원소 뒤에는 쉼표가 없습니다.</p>
+    </div>
+  </details>
+</article>
+<article class="question" data-question="24">
+  <header class="question-header">
+    <span class="question-number">24</span>
+    <h4 id="q-title-24">검색어가 들어간 제목 세기</h4>
+    <span class="question-kind">코드 작성</span>
+  </header>
+  <p class="question-prompt">각 제목과 <code>query</code>는 널 종료 문자열입니다. 대소문자를 구분해 <code>query</code>가 들어 있는 제목 개수를 반환하세요. 빈 검색어는 모든 제목에 일치하는 것으로 처리합니다.</p>
+  <pre class="codeblock" tabindex="0"><code>int count_hits(const char *titles[], int n, const char *query);</code></pre>
+  <label class="answer-label" for="answer-24">내 답안</label>
+  <textarea id="answer-24" spellcheck="false" autocomplete="off" rows="4"></textarea>
+  <details>
+    <summary>모범답안과 해설</summary>
+    <div class="solution-body">
+      <pre class="codeblock" tabindex="0"><code>// &lt;string.h&gt; 필요
+int count_hits(const char *titles[], int n, const char *query) {
+    int hits = 0;
+    for (int i = 0; i &lt; n; ++i)
+        if (strstr(titles[i], query) != NULL) ++hits;
+    return hits;
+}</code></pre>
+      <p><code>strstr</code>가 <code>NULL</code>이 아니면 한 번 집계합니다. C에서 빈 부분 문자열은 입력 문자열의 시작에 일치합니다.</p>
+    </div>
+  </details>
+</article>
+<article class="question" data-question="25">
+  <header class="question-header">
+    <span class="question-number">25</span>
+    <h4 id="q-title-25">역순 루프의 경계 고치기</h4>
+    <span class="question-kind">코드 작성</span>
+  </header>
+  <p class="question-prompt">아래 함수가 빈 문자열과 길이 1인 문자열에서도 배열 밖 포인터를 만들지 않도록 고치세요. 정상적인 널 종료 문자열이 입력된다고 가정합니다.</p>
+  <pre class="codeblock" tabindex="0"><code>void reverse_print(const char *s) {
+    const char *p = s + strlen(s) - 1;
+    while (p &gt;= s) putchar(*p--);
+}</code></pre>
+  <label class="answer-label" for="answer-25">내 답안</label>
+  <textarea id="answer-25" spellcheck="false" autocomplete="off" rows="4"></textarea>
+  <details>
+    <summary>모범답안과 해설</summary>
+    <div class="solution-body">
+      <pre class="codeblock" tabindex="0"><code>void reverse_print(const char *s) {
+    const char *p = s + strlen(s);
+    while (p &gt; s) {
+        --p;
+        putchar((unsigned char)*p);
+    }
+}</code></pre>
+      <p>끝의 널 위치에서 시작하면 빈 문자열에서는 처음부터 반복이 끝납니다. 다른 경우에도 포인터는 시작 위치까지만 이동합니다.</p>
+    </div>
+  </details>
+</article>
+</section>
+<section class="quiz-group" data-practice="14" data-label="14주차">
+<h3>14주차 · 파이프와 데이터 분류</h3>
+<article class="question" data-question="26" data-correct="3">
+  <header class="question-header">
+    <span class="question-number">26</span>
+    <h4 id="q-title-26">파이프의 입력과 출력</h4>
+    <span class="question-kind">객관식</span>
+  </header>
+  <p class="question-prompt"><code>./pick &lt; gps.csv | ./tojson &gt; map.json</code>에서 <code>tojson</code>의 표준 입력은 어디에서 오나요?</p>
+
+  <form autocomplete="off">
+    <fieldset class="choices" aria-labelledby="q-title-26"><label class="choice"><input type="radio" name="q-26" value="1"><span><code>gps.csv</code> 파일에서 직접</span></label><label class="choice"><input type="radio" name="q-26" value="2"><span><code>map.json</code>에서</span></label><label class="choice"><input type="radio" name="q-26" value="3"><span><code>pick</code>의 표준 출력에서</span></label><label class="choice"><input type="radio" name="q-26" value="4"><span><code>pick</code>의 표준 오류에서</span></label></fieldset>
+    <button class="verify" type="submit">정답 확인</button>
+    <span class="result" role="status"></span>
+  </form>
+  <details>
+    <summary>정답과 해설</summary>
+    <div class="solution-body">
+      <p><strong>정답 3번</strong> · <code>pick</code>의 표준 출력에서</p>
+      <p><code>pick</code>이 CSV를 읽고, 파이프가 그 표준 출력을 <code>tojson</code>의 표준 입력에 연결합니다. <code>tojson</code>의 표준 출력은 파일로 갑니다.</p>
+    </div>
+  </details>
+</article>
+<article class="question" data-question="27" data-correct="2">
+  <header class="question-header">
+    <span class="question-number">27</span>
+    <h4 id="q-title-27">명령행 인자의 위치</h4>
+    <span class="question-kind">객관식</span>
+  </header>
+  <p class="question-prompt"><code>./categorize rain wet.csv snow cold.csv other.csv</code>로 실행했습니다. <code>argc</code>와 <code>argv[4]</code>의 값은?</p>
+
+  <form autocomplete="off">
+    <fieldset class="choices" aria-labelledby="q-title-27"><label class="choice"><input type="radio" name="q-27" value="1"><span><code>5</code>와 <code>cold.csv</code></span></label><label class="choice"><input type="radio" name="q-27" value="2"><span><code>6</code>과 <code>cold.csv</code></span></label><label class="choice"><input type="radio" name="q-27" value="3"><span><code>6</code>과 <code>snow</code></span></label><label class="choice"><input type="radio" name="q-27" value="4"><span><code>5</code>와 <code>other.csv</code></span></label></fieldset>
+    <button class="verify" type="submit">정답 확인</button>
+    <span class="result" role="status"></span>
+  </form>
+  <details>
+    <summary>정답과 해설</summary>
+    <div class="solution-body">
+      <p><strong>정답 2번</strong> · <code>6</code>과 <code>cold.csv</code></p>
+      <p>프로그램 이름까지 세면 여섯 개입니다. 인덱스 4의 토큰은 <code>cold.csv</code>입니다.</p>
+    </div>
+  </details>
+</article>
+<article class="question" data-question="28" data-correct="1">
+  <header class="question-header">
+    <span class="question-number">28</span>
+    <h4 id="q-title-28">첫 일치가 결정하는 목적지</h4>
+    <span class="question-kind">객관식</span>
+  </header>
+  <p class="question-prompt">아래 코드에서 <code>line</code>에 두 검색어가 모두 있으면 어느 스트림에 기록하나요?</p>
+  <pre class="codeblock" tabindex="0"><code>if (strstr(line, &quot;rain&quot;)) fputs(line, wet);
+else if (strstr(line, &quot;snow&quot;)) fputs(line, cold);
+else fputs(line, rest);</code></pre>
+  <form autocomplete="off">
+    <fieldset class="choices" aria-labelledby="q-title-28"><label class="choice"><input type="radio" name="q-28" value="1"><span><code>wet</code>에만</span></label><label class="choice"><input type="radio" name="q-28" value="2"><span><code>cold</code>에만</span></label><label class="choice"><input type="radio" name="q-28" value="3"><span><code>rest</code>에만</span></label><label class="choice"><input type="radio" name="q-28" value="4"><span><code>wet</code>과 <code>cold</code> 둘 다</span></label></fieldset>
+    <button class="verify" type="submit">정답 확인</button>
+    <span class="result" role="status"></span>
+  </form>
+  <details>
+    <summary>정답과 해설</summary>
+    <div class="solution-body">
+      <p><strong>정답 1번</strong> · <code>wet</code>에만</p>
+      <p>첫 조건이 참이면 <code>if</code> 본문을 실행하고 나머지 분기를 건너뜁니다.</p>
+    </div>
+  </details>
+</article>
+<article class="question" data-question="29">
+  <header class="question-header">
+    <span class="question-number">29</span>
+    <h4 id="q-title-29">필터와 변환기 연결하기</h4>
+    <span class="question-kind">단답형</span>
+  </header>
+  <p class="question-prompt"><code>region</code>은 표준 입력에서 레코드를 골라 stdout에 쓰고, <code>tojson</code>은 표준 입력을 JSON으로 바꿉니다. <code>locations.csv</code>를 입력으로 받아 <code>result.json</code>에 저장하면서 두 프로그램을 연결하는 셸 명령을 쓰세요.</p>
+
+  <label class="answer-label" for="answer-29">내 답안</label>
+  <textarea id="answer-29" spellcheck="false" autocomplete="off" rows="4"></textarea>
+  <details>
+    <summary>모범답안과 해설</summary>
+    <div class="solution-body">
+      <pre class="codeblock" tabindex="0"><code>./region &lt; locations.csv | ./tojson &gt; result.json</code></pre>
+      <p>입력 파일은 첫 프로그램으로, 출력 파일은 마지막 프로그램으로 지정합니다. 파이프는 앞 프로그램의 표준 출력만 넘깁니다.</p>
+    </div>
+  </details>
+</article>
+<article class="question" data-question="30">
+  <header class="question-header">
+    <span class="question-number">30</span>
+    <h4 id="q-title-30">세 가지 목적지로 줄 보내기</h4>
+    <span class="question-kind">코드 작성</span>
+  </header>
+  <p class="question-prompt">개행까지 포함해 읽은 완전한 한 줄이 주어집니다. <code>&quot;bus&quot;</code>가 있으면 <code>transit</code>, 그렇지 않고 <code>&quot;bike&quot;</code>가 있으면 <code>cycle</code>, 둘 다 없으면 <code>other</code>에 그대로 쓰는 함수를 완성하세요. 세 스트림은 이미 열려 있습니다.</p>
+  <pre class="codeblock" tabindex="0"><code>void route(const char *line, FILE *transit, FILE *cycle, FILE *other);</code></pre>
+  <label class="answer-label" for="answer-30">내 답안</label>
+  <textarea id="answer-30" spellcheck="false" autocomplete="off" rows="4"></textarea>
+  <details>
+    <summary>모범답안과 해설</summary>
+    <div class="solution-body">
+      <pre class="codeblock" tabindex="0"><code>void route(const char *line, FILE *transit, FILE *cycle, FILE *other) {
+    FILE *out = other;
+    if (strstr(line, &quot;bus&quot;) != NULL) out = transit;
+    else if (strstr(line, &quot;bike&quot;) != NULL) out = cycle;
+    fputs(line, out);
+}</code></pre>
+      <p><code>strstr</code>을 순서대로 검사해 스트림 하나를 선택합니다. <code>fputs</code>는 입력에 들어 있던 개행만 그대로 씁니다.</p>
+    </div>
+  </details>
+</article>
+</section>
+<section class="quiz-group" data-practice="cpp" data-label="C++">
+<h3>C++ · 클래스·객체와 생성자</h3>
+<article class="question" data-question="31" data-correct="3">
+  <header class="question-header">
+    <span class="question-number">31</span>
+    <h4 id="q-title-31">클래스의 공개 인터페이스</h4>
+    <span class="question-kind">객관식</span>
+  </header>
+  <p class="question-prompt"><code>main</code>에 쓸 수 있는 표현식은?</p>
+  <pre class="codeblock" tabindex="0"><code>class Box {
+    int width = 2;
+public:
+    int area() const { return width * width; }
+};
+Box b;</code></pre>
+  <form autocomplete="off">
+    <fieldset class="choices" aria-labelledby="q-title-31"><label class="choice"><input type="radio" name="q-31" value="1"><span><code>b.width</code></span></label><label class="choice"><input type="radio" name="q-31" value="2"><span><code>b.width = 3</code></span></label><label class="choice"><input type="radio" name="q-31" value="3"><span><code>b.area()</code></span></label><label class="choice"><input type="radio" name="q-31" value="4"><span><code>Box::width</code></span></label></fieldset>
+    <button class="verify" type="submit">정답 확인</button>
+    <span class="result" role="status"></span>
+  </form>
+  <details>
+    <summary>정답과 해설</summary>
+    <div class="solution-body">
+      <p><strong>정답 3번</strong> · <code>b.area()</code></p>
+      <p><code>width</code>는 <code>class</code>의 기본 접근 지정자에 따라 비공개입니다. <code>area</code>는 <code>public</code> 아래에 선언되어 객체를 통해 호출할 수 있습니다.</p>
+    </div>
+  </details>
+</article>
+<article class="question" data-question="32" data-correct="4">
+  <header class="question-header">
+    <span class="question-number">32</span>
+    <h4 id="q-title-32">기본 생성자의 유무</h4>
+    <span class="question-kind">객관식</span>
+  </header>
+  <p class="question-prompt">아래 클래스 정의 뒤에 <code>Meter m;</code>을 쓰면 어떻게 되나요?</p>
+  <pre class="codeblock" tabindex="0"><code>class Meter {
+    int value;
+public:
+    Meter(int v) : value(v) {}
+};</code></pre>
+  <form autocomplete="off">
+    <fieldset class="choices" aria-labelledby="q-title-32"><label class="choice"><input type="radio" name="q-32" value="1"><span>자동으로 0을 저장한다.</span></label><label class="choice"><input type="radio" name="q-32" value="2"><span>자동으로 5를 저장한다.</span></label><label class="choice"><input type="radio" name="q-32" value="3"><span><code>Meter(int)</code>가 인수 없이 호출된다.</span></label><label class="choice"><input type="radio" name="q-32" value="4"><span>인수 없이 호출할 생성자가 없어 컴파일 오류가 난다.</span></label></fieldset>
+    <button class="verify" type="submit">정답 확인</button>
+    <span class="result" role="status"></span>
+  </form>
+  <details>
+    <summary>정답과 해설</summary>
+    <div class="solution-body">
+      <p><strong>정답 4번</strong> · 인수 없이 호출할 생성자가 없어 컴파일 오류가 난다.</p>
+      <p><code>Meter(int)</code>를 사용자 코드에서 선언했으므로 암시적 기본 생성자가 추가되지 않습니다.</p>
+    </div>
+  </details>
+</article>
+<article class="question" data-question="33" data-correct="1">
+  <header class="question-header">
+    <span class="question-number">33</span>
+    <h4 id="q-title-33">위임받은 생성자가 실행되는 순서</h4>
+    <span class="question-kind">객관식</span>
+  </header>
+  <p class="question-prompt"><code>Lamp first;</code>를 실행할 때 무엇이 출력되나요?</p>
+  <pre class="codeblock" tabindex="0"><code>class Lamp {
+public:
+    Lamp() : Lamp(2) { std::cout &lt;&lt; &#x27;D&#x27;; }
+    Lamp(int) { std::cout &lt;&lt; &#x27;I&#x27;; }
+};
+Lamp first;</code></pre>
+  <form autocomplete="off">
+    <fieldset class="choices" aria-labelledby="q-title-33"><label class="choice"><input type="radio" name="q-33" value="1"><span><code>ID</code></span></label><label class="choice"><input type="radio" name="q-33" value="2"><span><code>DI</code></span></label><label class="choice"><input type="radio" name="q-33" value="3"><span><code>D</code></span></label><label class="choice"><input type="radio" name="q-33" value="4"><span><code>I</code></span></label></fieldset>
+    <button class="verify" type="submit">정답 확인</button>
+    <span class="result" role="status"></span>
+  </form>
+  <details>
+    <summary>정답과 해설</summary>
+    <div class="solution-body">
+      <p><strong>정답 1번</strong> · <code>ID</code></p>
+      <p>기본 생성자는 <code>Lamp(int)</code>에 초기화를 위임합니다. 위임받은 생성자가 I를 먼저 쓰고, 제어가 돌아와 기본 생성자 본문이 D를 씁니다.</p>
+    </div>
+  </details>
+</article>
+<article class="question" data-question="34">
+  <header class="question-header">
+    <span class="question-number">34</span>
+    <h4 id="q-title-34">정사각형과 직사각형의 생성자</h4>
+    <span class="question-kind">코드 작성</span>
+  </header>
+  <p class="question-prompt"><code>Tile tile;</code>은 1×1, <code>Tile tile(4);</code>는 4×4, <code>Tile tile(4, 7);</code>은 4×7로 생성되게 하세요. 너비와 높이는 비공개로 유지하고, 두 인수를 받는 생성자에 위임하세요. <code>area()</code>는 넓이를 반환해야 합니다. 변의 길이는 1~100입니다.</p>
+
+  <label class="answer-label" for="answer-34">내 답안</label>
+  <textarea id="answer-34" spellcheck="false" autocomplete="off" rows="4"></textarea>
+  <details>
+    <summary>모범답안과 해설</summary>
+    <div class="solution-body">
+      <pre class="codeblock" tabindex="0"><code>class Tile {
+    int width;
+    int height;
+public:
+    Tile() : Tile(1, 1) {}
+    Tile(int side) : Tile(side, side) {}
+    Tile(int w, int h) : width(w), height(h) {}
+    int area() const { return width * height; }
+};</code></pre>
+      <p>두 인수 생성자에서 멤버를 초기화하면 세 가지 생성 경로가 같은 규칙을 공유합니다.</p>
+    </div>
+  </details>
+</article>
+<article class="question" data-question="35">
+  <header class="question-header">
+    <span class="question-number">35</span>
+    <h4 id="q-title-35">선언과 클래스 밖 구현 연결</h4>
+    <span class="question-kind">코드 작성</span>
+  </header>
+  <p class="question-prompt">아래 선언에 맞게 생성자와 <code>current()</code>를 클래스 밖에서 정의하세요. 생성자는 초기화 리스트를 사용하고, <code>current()</code>는 현재 값을 반환합니다.</p>
+  <pre class="codeblock" tabindex="0"><code>class Counter {
+    int value;
+public:
+    Counter(int start);
+    int current() const;
+};</code></pre>
+  <label class="answer-label" for="answer-35">내 답안</label>
+  <textarea id="answer-35" spellcheck="false" autocomplete="off" rows="4"></textarea>
+  <details>
+    <summary>모범답안과 해설</summary>
+    <div class="solution-body">
+      <pre class="codeblock" tabindex="0"><code>Counter::Counter(int start) : value(start) {}
+
+int Counter::current() const {
+    return value;
+}</code></pre>
+      <p>구현에 <code>Counter::</code>를 붙입니다. 생성자에는 반환형이 없으며, <code>current</code>의 선언과 정의 모두 끝에 <code>const</code>가 있어야 합니다.</p>
+    </div>
+  </details>
+</article>
+</section>
+      </section>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>C/C++ 프로그래밍 · 9–14주차와 생성자</p>
+    <a href="https://github.com/maker240305/c-cpp-class">GitHub 실습 저장소 <span aria-hidden="true">↗</span></a>
+  </div>
+</footer>
+<script>
+'use strict';
+
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+const links = [...document.querySelectorAll('[data-unit]')];
+const concepts = [...document.querySelectorAll('[data-concept]')];
+const groups = [...document.querySelectorAll('[data-practice]')];
+const fields = [...document.querySelectorAll('[data-question]')];
+const workspace = document.getElementById('workspace');
+const progress = document.getElementById('progress');
+const progressText = document.getElementById('progress-text');
+const storageNote = document.getElementById('storage-note');
+const storageKey = 'c-cpp-class:final-review:answers:v1';
+const lastUnit = { concepts: '9', practice: 'all' };
+const answers = Object.create(null);
+let mode = 'concepts';
+let storageAvailable = true;
+
+try {
+  const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
+  for (const field of fields) {
+    const key = field.dataset.question;
+    if (typeof saved?.[key] === 'string') answers[key] = saved[key];
+  }
+} catch {
+  disableStorage();
+}
+
+function disableStorage() {
+  storageAvailable = false;
+  storageNote.textContent = '자동 저장을 사용할 수 없습니다';
+}
+
+function saveAnswer(key, value) {
+  answers[key] = value;
+  if (storageAvailable) {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(answers));
+    } catch {
+      disableStorage();
+    }
+  }
+  updateProgress();
+}
+
+function updateProgress() {
+  const completed = fields.filter(field => answers[field.dataset.question]?.trim()).length;
+  progress.value = completed;
+  progressText.textContent = completed + ' / ' + fields.length;
+}
+
+function applyRoute() {
+  const match = /^#(concepts|practice)\/(9|10|11|12|13|14|cpp|all)$/.exec(location.hash);
+  if (match) {
+    mode = match[1];
+    lastUnit[mode] = match[2] === 'all' && mode === 'concepts' ? '9' : match[2];
+  } else if (location.hash !== '#workspace') {
+    mode = 'concepts';
+    lastUnit.concepts = '9';
+  }
+  const unit = lastUnit[mode];
+
+  for (const tab of tabs) {
+    const current = tab.dataset.tab === mode;
+    tab.setAttribute('aria-selected', String(current));
+    tab.tabIndex = current ? 0 : -1;
+    document.getElementById(tab.getAttribute('aria-controls')).hidden = !current;
+  }
+
+  for (const link of links) {
+    const key = link.dataset.unit;
+    link.href = '#' + mode + '/' + key;
+    link.hidden = key === 'all' && mode === 'concepts';
+    if (key === unit) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  }
+
+  for (const concept of concepts) concept.hidden = concept.dataset.concept !== lastUnit.concepts;
+  for (const group of groups) {
+    group.hidden = unit !== 'all' && group.dataset.practice !== unit;
+  }
+
+  const currentGroup = groups.find(group => group.dataset.practice === unit);
+  document.getElementById('practice-scope').textContent = unit === 'all' || !currentGroup
+    ? '전 범위'
+    : currentGroup.dataset.label;
+}
+
+function selectTab(tab) {
+  const targetMode = tab.dataset.tab;
+  location.hash = targetMode + '/' + lastUnit[targetMode];
+}
+
+tabs.forEach((tab, index) => {
+  tab.addEventListener('click', () => selectTab(tab));
+  tab.addEventListener('keydown', event => {
+    const keys = ['ArrowLeft', 'ArrowRight', 'Home', 'End'];
+    if (!keys.includes(event.key)) return;
+
+    event.preventDefault();
+    let next = (index + (event.key === 'ArrowLeft' ? -1 : 1) + tabs.length) % tabs.length;
+    if (event.key === 'Home') next = 0;
+    if (event.key === 'End') next = tabs.length - 1;
+    tabs[next].focus();
+    selectTab(tabs[next]);
+  });
+});
+
+for (const field of fields) {
+  const key = field.dataset.question;
+  const textarea = field.querySelector('textarea');
+
+  if (textarea) {
+    textarea.value = answers[key] || '';
+    textarea.addEventListener('input', () => saveAnswer(key, textarea.value));
+    continue;
+  }
+
+  const options = [...field.querySelectorAll('input[type="radio"]')];
+  const feedback = field.querySelector('.result');
+  const solution = field.querySelector('details');
+  const correct = field.dataset.correct;
+  for (const option of options) {
+    option.checked = option.value === answers[key];
+    option.addEventListener('change', () => {
+      saveAnswer(key, option.value);
+      feedback.textContent = '';
+      delete feedback.dataset.result;
+      solution.open = false;
+    });
+  }
+
+  field.querySelector('form').addEventListener('submit', event => {
+    event.preventDefault();
+    const choice = options.find(option => option.checked);
+    if (!choice) {
+      feedback.textContent = '보기를 먼저 선택하세요.';
+      return;
+    }
+    const success = choice.value === correct;
+    feedback.dataset.result = success ? 'correct' : 'wrong';
+    feedback.textContent = success ? '정답입니다.' : '오답입니다. 정답은 ' + correct + '번입니다.';
+    solution.open = true;
+  });
+}
+
+function scrollToWorkspace() {
+  if (Math.abs(workspace.getBoundingClientRect().top) > 30) {
+    workspace.scrollIntoView({ block: 'start' });
+  }
+}
+
+window.addEventListener('hashchange', () => {
+  applyRoute();
+  if (/^#(concepts|practice)\//.test(location.hash)) scrollToWorkspace();
+});
+document.querySelector('.terminal-title a').addEventListener('click', scrollToWorkspace);
+applyRoute();
+updateProgress();
+if (/^#(concepts|practice)\//.test(location.hash)) requestAnimationFrame(scrollToWorkspace);
+
+</script>
+</body>
+</html>
